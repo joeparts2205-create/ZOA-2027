@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Zuidoost-Azië 2027</title>
+<meta name="claude:search" content="Een reisroute van ongeveer tien weken door Thailand, Cambodja, Vietnam en Indonesië, als overzicht om te delen. Bovenaan een getekend panorama met kalksteenrotsen, tempeltorens, bergen en een vulkaan, daaronder een balk met de verdeling per land en per land een lijst met stops, data en aantal nachten. Vergelijkbaar met een reisschema of itinerary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel overview, warm and clear, to share with family and friends
+   IDEA a long-distance travel itinerary card: one line of stops across four countries
+   PICTURE sunset panorama: Thai karsts and longtail, Angkor towers, Ha Giang ridges, smoking volcano
+   COLOUR white / night ground, sunset sky; saffron TH, terracotta KH, lantern red VN, volcano green ID
+   TYPE Familjen Grotesk 700 + Figtree
+   LAYOUT title band, full-bleed panorama, proportional country bar, country sections as schedules with hanging dates; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#18212b,#edf1f4);--soft:light-dark(#5a6470,#a3adb8);--line:light-dark(#e6e2da,#263140);--tint:light-dark(#f6f3ee,#161e28);
+--th:light-dark(#d99400,#f0b42e);--kh:light-dark(#c2462a,#ec7a5c);--vn:light-dark(#cf2a3c,#f06473);--id:light-dark(#0e8566,#3cc49d);
+--sky1:light-dark(#ffe2b0,#0f1d3a);--sky2:light-dark(#ff8a5b,#2c3c6e);--sun:light-dark(#fff3d6,#e9eef8);--far:light-dark(#ef9c73,#33456f);--mid:light-dark(#b9566a,#24315a);--near:light-dark(#4a2238,#121a33);--sea1:light-dark(#f0866a,#22335e);--sea2:light-dark(#7b3550,#0d1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:20px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(36px,6vw,56px)}
+.top p{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:36em}
+.facts{display:flex;gap:28px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:"Familjen Grotesk",sans-serif;font-size:32px;line-height:1;white-space:nowrap}
+.facts span{color:var(--soft);font-size:14px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>Zuidoost-Azië 2027</h1>
+      <p>Tien weken met de rugzak door Thailand, Cambodja, Vietnam en Indonesië. Vertrek 15 februari, terug begin mei.</p>
+    </div>
+    <div class="facts">
+      <div><b>4</b><span>landen</span></div>
+      <div><b>21</b><span>stops</span></div>
+      <div><b>~11</b><span>weken</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.pano{position:relative;height:clamp(220px,34vw,400px);overflow:hidden}
+.pano svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.smoke{animation:drift 9s ease-in-out infinite alternate;transform-origin:center}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(18px)}}
+</style>
+<div class="pano" aria-hidden="true">
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#sky)"/>
+  <circle cx="830" cy="250" r="70" fill="var(--sun)" opacity=".9"/>
+  <!-- far ridges -->
+  <path d="M0 300 C120 270 200 285 300 275 C420 262 520 290 640 270 C760 250 840 280 960 262 C1060 248 1140 270 1200 260 L1200 320 L0 320Z" fill="var(--far)"/>
+  <!-- Thailand karsts -->
+  <path d="M40 320 C40 240 60 200 90 196 C122 192 130 250 128 320Z M150 320 C150 268 165 238 188 236 C212 234 218 280 216 320Z" fill="var(--mid)"/>
+  <path d="M95 330 C95 260 112 230 132 230 C156 230 160 282 158 330Z" fill="var(--near)"/>
+  <!-- Angkor -->
+  <g fill="var(--mid)">
+    <rect x="300" y="300" width="200" height="22"/>
+    <rect x="320" y="284" width="160" height="18"/>
+    <path d="M335 286 C335 262 342 250 350 236 C358 250 365 262 365 286Z"/>
+    <path d="M435 286 C435 262 442 250 450 236 C458 250 465 262 465 286Z"/>
+    <path d="M380 286 C380 240 390 220 400 196 C410 220 420 240 420 286Z"/>
+    <path d="M360 286 C360 268 366 258 372 248 C378 258 384 268 384 286Z"/>
+    <path d="M416 286 C416 268 422 258 428 248 C434 258 440 268 440 286Z"/>
+  </g>
+  <!-- Ha Giang ridges -->
+  <path d="M560 320 L630 232 L680 280 L740 210 L810 300 L840 320Z" fill="var(--mid)"/>
+  <path d="M600 330 L670 270 L720 300 L770 262 L830 330Z" fill="var(--near)"/>
+  <path d="M640 318 C680 300 700 312 730 296 C756 283 772 292 800 280" stroke="var(--sun)" stroke-width="2" fill="none" stroke-dasharray="6 6" opacity=".7"/>
+  <!-- volcano -->
+  <g class="smoke" fill="var(--sun)" opacity=".55">
+    <circle cx="1028" cy="140" r="16"/><circle cx="1050" cy="122" r="22"/><circle cx="1082" cy="108" r="18"/><circle cx="1110" cy="96" r="13"/>
+  </g>
+  <path d="M900 330 L1000 178 C1012 168 1038 168 1050 178 L1160 330Z" fill="var(--mid)"/>
+  <path d="M1000 178 C1012 168 1038 168 1050 178 L1036 196 L1014 196Z" fill="var(--near)" opacity=".5"/>
+  <!-- sea -->
+  <rect x="0" y="318" width="1200" height="82" fill="url(#sea)"/>
+  <g stroke="var(--sun)" stroke-width="2" opacity=".35">
+    <path d="M760 336 H900"/><path d="M790 352 H870"/><path d="M810 368 H850"/><path d="M60 344 H140"/><path d="M500 360 H560"/>
+  </g>
+  <!-- longtail boat -->
+  <g fill="var(--near)">
+    <path d="M190 356 L300 356 C292 370 280 374 210 374 C198 370 192 364 190 356Z"/>
+    <path d="M296 356 L312 336 L316 338 L302 358Z"/>
+    <rect x="236" y="342" width="22" height="14" rx="2"/>
+  </g>
+</svg>
+</div>
+
+<style>
+.bar{padding-top:22px;padding-bottom:8px}
+.legs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.legs li{display:flex;flex-direction:column;gap:6px}
+.legs a{display:block;text-decoration:none;color:inherit}
+.legs i{display:block;height:12px;border-radius:3px;background:var(--c)}
+.legs li.buf i{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);border:1px solid var(--line)}
+.legs b{display:block;font-size:15px;line-height:1.2}
+.legs span{color:var(--soft);font-size:13px;white-space:nowrap}
+@media(max-width:600px){.legs{flex-wrap:wrap;row-gap:12px}.legs li{flex:1 1 40%!important}}
+</style>
+<nav class="band bar" aria-label="Landen">
+  <ol class="wrap legs" id="legs"></ol>
+</nav>
+
+<style>
+.country{border-top:1px solid var(--line)}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
+.chead h2{font-size:clamp(32px,4.5vw,46px);display:flex;align-items:center;gap:14px}
+.chead h2::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
+.chead p{margin:8px 0 0;color:var(--soft);max-width:40em}
+.chead .when{font-family:"Familjen Grotesk",sans-serif;font-size:20px;white-space:nowrap;color:var(--c)}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.stop{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stop:last-child{border-bottom:0}
+.d{font-family:"Familjen Grotesk",sans-serif;font-size:22px;line-height:1.1;white-space:nowrap}
+.d small{display:block;font-family:Figtree,sans-serif;font-size:14px;color:var(--soft);margin-top:4px}
+.stop h3{font-size:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.tag{font-family:Figtree,sans-serif;font-size:13px;font-weight:600;letter-spacing:0;padding:2px 10px;border-radius:999px;border:1.5px dashed var(--c);color:var(--ink)}
+.stop p{margin:6px 0 0;max-width:60ch}
+.stop.opt h3{color:var(--soft)}
+.hop{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 18px;background:var(--tint);border-radius:10px;font-size:15px}
+.hop svg{width:22px;height:22px;flex:none;fill:var(--c)}
+.hop b{white-space:nowrap}
+@media(max-width:600px){.stop{grid-template-columns:1fr;gap:6px}.d{font-size:19px}.d small{display:inline;margin:0 0 0 8px}.chead{grid-template-columns:1fr}}
+</style>
+<main id="main"></main>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px 40px}
+.foot h3{font-size:20px;color:var(--ink);margin-bottom:6px}
+.foot p{margin:0}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div><h3>Buffer, eind april – begin mei</h3><p>Ruimte om ergens langer te blijven, slecht weer op te vangen of nog een paar dagen Hong Kong te doen. Daarna terug naar huis, waarschijnlijk via Bali.</p></div>
+    <div><h3>Indicatief</h3><p>Alleen de vlucht heen staat vast. Binnen elk land regelen we alles ter plekke, dus data kunnen nog schuiven. Gestippelde stops zijn optioneel.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const plane='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
+const C=[
+{id:'thailand',name:'Thailand',c:'--th',when:'16 feb – 5 mrt',n:17,intro:'Golf van Thailand voor duiken en eilandleven, dan de jungle in en eindigen tussen de kalksteenkliffen van Krabi.',
+ stops:[
+  ['16–19 feb',3,'Bangkok','Landen rond zes uur \'s avonds. Tempels, streetfood en een avond Muay Thai.'],
+  ['19–25 feb',6,'Koh Tao','Open Water-duikbrevet halen en wennen aan het eilandleven rond Sairee Beach.'],
+  ['25–28 feb',3,'Koh Phangan','Junglefeesten en rustige baaien in het noorden van het eiland.'],
+  ['28 feb – 2 mrt',2,'Khao Sok','Regenwoud en drijvende huisjes op het Cheow Lan-meer.'],
+  ['2–5 mrt',3,'Krabi · Ao Nang','Uitvalsbasis voor Railay Beach, eilandhoppen en klimmen.']],
+ hop:['5 mrt','Vlucht Phuket → Siem Reap','De landgrens met Cambodja is dicht, dus we vliegen.']},
+{id:'cambodja',name:'Cambodja',c:'--kh',when:'5 – 18 mrt',n:13,intro:'Van de tempels van Angkor naar de zuidkust en eindigen in de hoofdstad.',
+ stops:[
+  ['5–8 mrt',3,'Siem Reap','Angkor Wat bij zonsopgang, Ta Prohm en Angkor Thom.'],
+  ['8–11 mrt',3,'Kampot','Relaxt riviersteedje met peperplantages en Bokor-gebergte. Lange reisdag erheen.'],
+  ['11–15 mrt',4,'Koh Rong','Witte stranden en \'s nachts zwemmen tussen lichtgevend plankton.'],
+  ['15–18 mrt',3,'Phnom Penh','Het Tuol Sleng-museum en de Killing Fields.']],
+ hop:['18 mrt','Vlucht Phnom Penh → Da Nang','Van Da Nang is het drie kwartier naar Hoi An.']},
+{id:'vietnam',name:'Vietnam',c:'--vn',when:'18 mrt – 6 apr',n:19,intro:'Van Hoi An in het midden langzaam naar boven, tot in de bergen van het hoge noorden.',
+ stops:[
+  ['18–22 mrt',4,'Hoi An','Lantaarnstad, kleermakers en fietsen naar het strand.'],
+  ['22–24 mrt',2,'Hue','De keizerlijke citadel en de tombes langs de Parfumrivier.'],
+  ['24–26 mrt',2,'Phong Nha','Enorme grotten in het nationaal park Phong Nha-Ke Bang.'],
+  ['26–28 mrt',2,'Ninh Binh','Per roeibootje tussen de kalksteenrotsen van Tam Coc en Trang An.'],
+  ['28–30 mrt',2,'Cat Ba · Lan Ha Bay','Kajakken tussen de karsteilanden, rustiger dan Ha Long Bay.',1],
+  ['30 mrt – 3 apr',4,'Ha Giang-loop','Vier dagen door de bergen achterop bij een easy rider, slapen in homestays. Eventueel verlengen naar Cao Bang.'],
+  ['3–6 apr',3,'Hanoi','Oude wijk, egg coffee en Ta Hien-bierstraat.']],
+ hop:['6 apr','Vlucht Hanoi → Yogyakarta','Met een overstap, bijvoorbeeld in Kuala Lumpur.']},
+{id:'indonesie',name:'Indonesië',c:'--id',when:'6 – 26 apr',n:20,intro:'Tempels en vulkanen op Java, dan via Bali naar Lombok en misschien door naar Komodo.',
+ stops:[
+  ['6–10 apr',4,'Yogyakarta','Borobudur bij zonsopgang en Prambanan.'],
+  ['10–13 apr',3,'Bromo & Ijen','Zonsopgang boven de Bromo en het blauwe vuur in de Ijen-krater.'],
+  ['13–17 apr',4,'Lombok · Gili\'s','Met de ferry via Bali. Snorkelen en strandleven op de Gili-eilanden.'],
+  ['17–20 apr',3,'Rinjani','Meerdaagse trektocht naar de kraterrand. Het park gaat rond 1 april weer open.'],
+  ['20–26 apr',6,'Komodo · Labuan Bajo','Komodovaranen, Pink Beach en manta\'s. Met een boottocht vanaf Lombok of het vliegtuig.',1]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const total=C.reduce((a,c)=>a+c.n,0)+7;
+document.getElementById('legs').innerHTML=C.map(c=>`<li style="flex:${c.n} 1 0;--c:var(${c.c})"><a href="#${c.id}"><i></i><b>${esc(c.name)}</b><span>${esc(c.when)}</span></a></li>`).join('')+`<li class="buf" style="flex:7 1 0"><i></i><b>Buffer</b><span>eind apr – mei</span></li>`;
+document.getElementById('main').innerHTML=C.map(c=>`<section class="band country" id="${c.id}" style="--c:var(${c.c})"><div class="wrap">
+<div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.intro)}</p></div><div class="when">${esc(c.when)} · ${c.n} nachten</div></div>
+<ol class="stops">${c.stops.map(s=>`<li class="stop${s[4]?' opt':''}"><div class="d">${esc(s[0])}<small>${s[1]} ${s[1]===1?'nacht':'nachten'}</small></div><div><h3>${esc(s[2])}${s[4]?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s[3])}</p></div></li>`).join('')}</ol>
+${c.hop?`<div class="hop">${plane}<div><b>${esc(c.hop[0])}</b> · ${esc(c.hop[1])}. <span style="color:var(--soft)">${esc(c.hop[2])}</span></div></div>`:''}
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>
