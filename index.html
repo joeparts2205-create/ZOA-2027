@@ -62,6 +62,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 #map{height:clamp(340px,58vh,620px);background:var(--tint);z-index:1}
+#map.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:700 12px Figtree,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pin.opt{background:#fff;color:var(--c);border:2px dashed var(--c)}
 .leaflet-tooltip{font:14px Figtree,sans-serif}
@@ -257,14 +258,12 @@ let photosLoaded=false;
 async function wikiImg(titles){
   for(const t of titles){
     try{
-      const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));
-      if(!r.ok)continue;
+      const u='https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=960&redirects=1&format=json&origin=*&titles='+encodeURIComponent(t);
+      const r=await fetch(u);if(!r.ok)continue;
       const j=await r.json();
-      const o=j.originalimage,th=j.thumbnail;
-      if(!o&&!th)continue;
-      let src=o?o.source:th.source;
-      if(th&&o&&o.width>800&&/\/\d+px-/.test(th.source))src=th.source.replace(/\/\d+px-/,'/800px-');
-      return {src,page:j.content_urls&&j.content_urls.desktop?j.content_urls.desktop.page:''};
+      const pages=j.query&&j.query.pages?Object.values(j.query.pages):[];
+      const pg=pages.find(x=>x.thumbnail&&x.thumbnail.source);
+      if(pg)return {src:pg.thumbnail.source,page:'https://en.wikipedia.org/wiki/'+encodeURIComponent(pg.title.replace(/ /g,'_'))};
     }catch(e){}
   }
   return null;
@@ -272,11 +271,12 @@ async function wikiImg(titles){
 function loadPhotos(){
   if(photosLoaded)return;photosLoaded=true;
   D.activities.forEach(async(a,i)=>{
-    const res=await wikiImg(a.wiki||[]);
+    const res=a.img?{src:a.img,page:''}:await wikiImg(a.wiki||[]);
     if(!res)return;
     const box=document.getElementById('ph'+i);
-    const img=new Image();img.alt=a.name;img.loading='lazy';
+    const img=new Image();img.alt=a.name;img.loading='lazy';img.referrerPolicy='no-referrer';
     img.onload=()=>img.classList.add('ok');
+    img.onerror=()=>img.remove();
     img.src=res.src;box.appendChild(img);
     if(res.page){const l=document.createElement('a');l.className='cr';l.href=res.page;l.target='_blank';l.rel='noopener';l.textContent='Wikipedia';box.appendChild(l);}
   });
@@ -327,7 +327,8 @@ function initMap(){
   if(map||!window.L)return;
   map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5});
   const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:18}).addTo(map);
+  if(dark)document.getElementById('map').classList.add('dark');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(map);
   D.stops.forEach((s,i)=>{
     if(i>0){const p=D.stops[i-1];L.polyline([[p.lat,p.lng],[s.lat,s.lng]],{color:col(s.c),weight:s.hop?2.5:4,opacity:.9,dashArray:s.hop?'6 8':null}).addTo(map);}
   });
