@@ -77,9 +77,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg a{text-decoration:none;padding:9px 18px;border-radius:7px;font-weight:600;color:var(--soft)}
 .seg a.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .view[hidden],.sub[hidden]{display:none}
+.hero{padding-top:clamp(22px,3vw,36px);padding-bottom:clamp(16px,2vw,24px)}
+.hero h1{font-size:clamp(34px,5.5vw,56px)}
+.hero p{margin:6px 0 0;color:var(--soft);font-size:17px}
 </style>
 <main>
 <section class="view" id="v-route">
+  <div class="band hero"><div class="wrap"><h1>Zuidoost-Azië 2027</h1><p>16 februari – begin mei · Thailand, Cambodja, Vietnam en Indonesië</p></div></div>
   <div id="map" role="img" aria-label="Kaart met de route door Thailand, Cambodja, Vietnam en Indonesië"></div>
   <div class="band" style="padding-top:0">
     <div class="wrap">
