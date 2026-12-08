@@ -101,6 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .country h2 .dot{width:14px;height:14px}
 .country h2 span{font-family:Figtree,sans-serif;font-size:16px;font-weight:500;color:var(--soft);letter-spacing:0}
 .stops{list-style:none;margin:0;padding:0}
+.loose{margin:0 0 26px;padding:12px 16px;border-radius:10px;background:var(--tint);border-left:4px solid var(--acc);max-width:70ch}
 .stop{display:grid;grid-template-columns:44px 150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
 .stop .no{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;border:0;margin-top:2px}
 .stop.opt .no{background:transparent;color:var(--c);border:2px dashed var(--c)}
@@ -112,7 +113,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .showmap{border:0;background:none;padding:0;margin-top:6px;font-size:14px;font-weight:600;color:var(--acc)}
 @media(max-width:600px){.stop{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.stop .d{grid-column:2;font-size:17px}.stop .d small{display:inline;margin-left:8px}.stop>div:last-child{grid-column:2}}
 </style>
-      <div class="sub" id="s-route"></div>
+      <div class="sub" id="s-route"><p class="loose">Dit is een ruwe planning, geen vast schema. Alleen de vlucht heen staat vast: hoe lang we ergens blijven, bepalen we onderweg.</p><div id="routelist"></div></div>
       <div class="sub" id="s-steden" hidden><div class="cards" id="cities"></div></div>
 
 <style>
@@ -165,7 +166,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="view band" id="v-vluchten" hidden>
   <div class="wrap">
-    <div class="pagehead"><h1>Vluchten</h1><p>Alle vluchten op een rij. Binnen een land reizen we met bus, trein en boot.</p></div>
+    <div class="pagehead"><h1>Vluchten</h1><p>Alle vluchten op een rij. Alleen de eerste is geboekt; de rest boeken we onderweg, dus de data zijn een schatting. Binnen een land reizen we met bus, trein en boot.</p></div>
     <ol class="flights" id="flights"></ol>
   </div>
 </section>
@@ -246,21 +247,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 const D=window.ZOA;
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const C={};D.countries.forEach(c=>C[c.id]=c);
+/* vage data: "19–24 feb" -> "eind feb" */
+const MON={jan:'jan',feb:'feb',mrt:'mrt',apr:'apr',mei:'mei'};
+function parts(str){
+  const p=String(str).split('–').map(x=>x.trim());
+  const out=p.map(x=>{const m=x.match(/(\d+)\s*([a-z]+)?/i);return m?{d:+m[1],m:m[2]||''}:null}).filter(Boolean);
+  if(out.length>1&&!out[0].m)out[0].m=out[1].m;
+  return out;
+}
+const phase=d=>d<=10?'begin':d<=20?'half':'eind';
+const fz=x=>x.m?phase(x.d)+' '+x.m:String(x.d);
+function fuzzyStart(str){const p=parts(str);return p.length?fz(p[0]):str}
+function fuzzyRange(str){const p=parts(str);if(p.length<2)return p.length?fz(p[0]):str;const a=fz(p[0]),b=fz(p[p.length-1]);return a===b?a:a+' – '+b}
+const nn=n=>'~'+n+' '+(n===1?'nacht':'nachten');
+const wk=n=>{const w=n/7;return w<1.25?'ruim een week':w<1.75?'anderhalve week':w<2.25?'twee weken':w<2.75?'tweeënhalve week':'ruim drie weken'};
 const col=id=>C[id]?C[id].color:'#888';
 
 /* legend */
-document.getElementById('legend').innerHTML=D.countries.map(c=>`<button type="button" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)}</span></button>`).join('')+'<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
+document.getElementById('legend').innerHTML=D.countries.map(c=>`<button type="button" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))}</span></button>`).join('')+'<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
 
 /* steden */
-document.getElementById('s-route').innerHTML=D.countries.map(c=>{
+document.getElementById('routelist').innerHTML=D.countries.map(c=>{
   const list=D.stops.map((s,i)=>({...s,i})).filter(s=>s.c===c.id);
   const nights=list.reduce((a,s)=>a+s.n,0);
-  return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)} · ${nights} nachten</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(s.dates)}<small>${s.n} ${s.n===1?'nacht':'nachten'}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
-}).join('')+'<p class="soft" style="font-size:14px">Alleen de vlucht heen staat vast. Binnen elk land regelen we alles ter plekke, dus data kunnen schuiven. Daarna ongeveer een week buffer tot begin mei.</p>';
+  return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))} · ${wk(nights)}</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(fuzzyStart(s.dates))}<small>${nn(s.n)}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
+}).join('')+'<p class="soft" style="font-size:14px">Daarna nog ongeveer een week speling tot begin mei.</p>';
 
 /* activiteiten */
-document.getElementById('acts').innerHTML=D.activities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(a.when)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
-document.getElementById('cities').innerHTML=D.cities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="cph${i}"></div><div class="bd"><h3>${esc(a.name)}</h3><div class="meta"><i class="dot"></i>${esc(C[a.c].name)} · ${esc(a.when)} · ${a.n} ${a.n===1?'nacht':'nachten'}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
+document.getElementById('acts').innerHTML=D.activities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(fuzzyRange(a.when))}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
+document.getElementById('cities').innerHTML=D.cities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="cph${i}"></div><div class="bd"><h3>${esc(a.name)}</h3><div class="meta"><i class="dot"></i>${esc(C[a.c].name)} · ${esc(fuzzyStart(a.when))} · ${nn(a.n)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
 const photosLoaded=[false,false];
 async function wikiImg(titles){
   for(const t of titles){
@@ -299,7 +314,7 @@ document.getElementById('parties').innerHTML=D.parties.map(p=>`<article class="p
 document.getElementById('flights').innerHTML=D.flights.map(f=>{
   const ok=f.status==='Geboekt';
   const kv=[['Vertrek',f.dep],['Aankomst',f.arr],['Maatschappij',f.airline],['Vluchtnummer',f.number],['Duur',f.duration],['Bagage',f.baggage]].filter(x=>x[1]);
-  return `<li class="fl${ok?'':' todo'}"><div class="date"><b>${esc(f.date)}</b></div><div class="bd"><div class="rt"><div><b>${esc(f.fromCode)}</b><small>${esc(f.from)}</small></div><div class="ln"></div><div><b>${esc(f.toCode)}</b><small>${esc(f.to)}</small></div><span class="st ${ok?'ok':'no'}">${esc(f.status)}</span></div>${kv.length?`<div class="kv">${kv.map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')}</div>`:''}${f.note?`<p class="note">${esc(f.note)}</p>`:''}</div></li>`;
+  return `<li class="fl${ok?'':' todo'}"><div class="date"><b>${esc(ok?f.date:(/\d/.test(f.date)?fuzzyStart(f.date):f.date))}</b></div><div class="bd"><div class="rt"><div><b>${esc(f.fromCode)}</b><small>${esc(f.from)}</small></div><div class="ln"></div><div><b>${esc(f.toCode)}</b><small>${esc(f.to)}</small></div><span class="st ${ok?'ok':'no'}">${esc(f.status)}</span></div>${kv.length?`<div class="kv">${kv.map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')}</div>`:''}${f.note?`<p class="note">${esc(f.note)}</p>`:''}</div></li>`;
 }).join('');
 
 /* paklijst */
@@ -345,7 +360,7 @@ function initMap(){
   D.stops.forEach((s,i)=>{
     const icon=L.divIcon({className:'',html:`<span class="pin${s.opt?' opt':''}" style="--c:${col(s.c)}">${i+1}</span>`,iconSize:[26,26],iconAnchor:[13,13]});
     const m=L.marker([s.lat,s.lng],{icon,title:s.name}).addTo(map);
-    m.bindTooltip(`<b>${esc(s.name)}</b><br>${esc(s.dates)} · ${s.n} nachten`,{direction:'top',offset:[0,-12]});
+    m.bindTooltip(`<b>${esc(s.name)}</b><br>${esc(fuzzyStart(s.dates))} · ${nn(s.n)}`,{direction:'top',offset:[0,-12]});
     markers.push(m);
   });
   fitAll();

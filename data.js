@@ -90,9 +90,9 @@ flights: [
 ],
 
 visas: [
-  {c:'th', type:'Visumvrij', stay:'30 dagen', cost:'Gratis', how:'Stempel bij aankomst. Vul binnen 3 dagen voor aankomst de Thailand Digital Arrival Card (TDAC) online in.', note:'Sinds 15 september 2026 is visumvrij 30 dagen. Jullie zitten er 16 dagen.', link:'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'},
+  {c:'th', type:'Visumvrij', stay:'30 dagen', cost:'Gratis', how:'Stempel bij aankomst. Vul binnen 3 dagen voor aankomst de Thailand Digital Arrival Card (TDAC) online in.', note:'Sinds 15 september 2026 is visumvrij 30 dagen. Gepland is ruim twee weken.', link:'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'},
   {c:'kh', type:'E-visum', stay:'30 dagen', cost:'$30', how:'E-visum via evisa.gov.kh. Daarnaast binnen 7 dagen voor aankomst de Cambodia e-Arrival Card invullen (arrival.gov.kh).', note:'', link:'https://www.evisa.gov.kh'},
-  {c:'vn', type:'Visumvrij', stay:'45 dagen', cost:'Gratis', how:'Stempel bij aankomst. Paspoort minimaal 6 maanden geldig; houd een vervolgticket bij de hand.', note:'Regeling geldt tot 14 augustus 2028. Jullie zitten er 19 dagen.', link:'https://vnembassy-jp.org/en/node/3418'},
+  {c:'vn', type:'Visumvrij', stay:'45 dagen', cost:'Gratis', how:'Stempel bij aankomst. Paspoort minimaal 6 maanden geldig; houd een vervolgticket bij de hand.', note:'Regeling geldt tot 14 augustus 2028. Gepland is bijna drie weken.', link:'https://vnembassy-jp.org/en/node/3418'},
   {c:'id', type:'e-VOA', stay:'30 dagen', cost:'IDR 500.000 (ca. €28)', how:'Online via evisa.imigrasi.go.id, tot 90 dagen vooraf. Daarnaast de All Indonesia-aankomstkaart invullen.', note:'Er is een prijsverhoging voorgesteld; check vlak voor vertrek.', link:'https://evisa.imigrasi.go.id'}
 ],
 
