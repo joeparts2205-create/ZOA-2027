@@ -49,9 +49,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#steden"><i><b style="--c:var(--th)"></b><b style="--c:var(--kh)"></b><b style="--c:var(--vn)"></b><b style="--c:var(--id)"></b></i>ZOA 2027</a>
+    <a class="brand" href="#route"><i><b style="--c:var(--th)"></b><b style="--c:var(--kh)"></b><b style="--c:var(--vn)"></b><b style="--c:var(--id)"></b></i>ZOA 2027</a>
     <nav class="tabs" aria-label="Onderdelen">
-      <a href="#steden" data-tab="route">Route</a>
+      <a href="#route" data-tab="route">Route</a>
       <a href="#vluchten" data-tab="vluchten">Vluchten</a>
       <a href="#paklijst" data-tab="paklijst">Paklijst</a>
       <a href="#visa" data-tab="visa">Visa</a>
@@ -89,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="wrap">
       <div class="legend" id="legend"></div>
       <div class="seg" role="tablist">
+        <a href="#route" data-sub="route">Route</a>
         <a href="#steden" data-sub="steden">Steden</a>
         <a href="#activiteiten" data-sub="activiteiten">Activiteiten</a>
         <a href="#feesten" data-sub="feesten">Feesten</a>
@@ -111,7 +112,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .showmap{border:0;background:none;padding:0;margin-top:6px;font-size:14px;font-weight:600;color:var(--acc)}
 @media(max-width:600px){.stop{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.stop .d{grid-column:2;font-size:17px}.stop .d small{display:inline;margin-left:8px}.stop>div:last-child{grid-column:2}}
 </style>
-      <div class="sub" id="s-steden"></div>
+      <div class="sub" id="s-route"></div>
+      <div class="sub" id="s-steden" hidden><div class="cards" id="cities"></div></div>
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
@@ -250,7 +252,7 @@ const col=id=>C[id]?C[id].color:'#888';
 document.getElementById('legend').innerHTML=D.countries.map(c=>`<button type="button" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)}</span></button>`).join('')+'<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
 
 /* steden */
-document.getElementById('s-steden').innerHTML=D.countries.map(c=>{
+document.getElementById('s-route').innerHTML=D.countries.map(c=>{
   const list=D.stops.map((s,i)=>({...s,i})).filter(s=>s.c===c.id);
   const nights=list.reduce((a,s)=>a+s.n,0);
   return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)} · ${nights} nachten</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(s.dates)}<small>${s.n} ${s.n===1?'nacht':'nachten'}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
@@ -258,7 +260,8 @@ document.getElementById('s-steden').innerHTML=D.countries.map(c=>{
 
 /* activiteiten */
 document.getElementById('acts').innerHTML=D.activities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(a.when)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
-let photosLoaded=false;
+document.getElementById('cities').innerHTML=D.cities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="cph${i}"></div><div class="bd"><h3>${esc(a.name)}</h3><div class="meta"><i class="dot"></i>${esc(C[a.c].name)} · ${esc(a.when)} · ${a.n} ${a.n===1?'nacht':'nachten'}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
+const photosLoaded=[false,false];
 async function wikiImg(titles){
   for(const t of titles){
     try{
@@ -272,10 +275,10 @@ async function wikiImg(titles){
   }
   return null;
 }
-function loadPhotos(){
-  if(photosLoaded)return;photosLoaded=true;
-  D.activities.forEach((a,i)=>{
-    const box=document.getElementById('ph'+i);
+function loadPhotos(list,prefix,k){
+  if(photosLoaded[k])return;photosLoaded[k]=true;
+  list.forEach((a,i)=>{
+    const box=document.getElementById(prefix+i);
     const show=(src,label,href,onfail)=>{
       const img=new Image();img.alt=a.name;img.decoding='async';
       img.onload=()=>img.classList.add('ok');
@@ -352,7 +355,7 @@ document.getElementById('legend').addEventListener('click',e=>{
   const b=e.target.closest('button[data-c]');if(!b||!map)return;
   map.flyToBounds(D.stops.filter(s=>s.c===b.dataset.c).map(s=>[s.lat,s.lng]),{padding:[50,50],maxZoom:8,duration:.8});
 });
-document.getElementById('s-steden').addEventListener('click',e=>{
+document.getElementById('s-route').addEventListener('click',e=>{
   const b=e.target.closest('.showmap');if(!b||!map)return;
   const s=D.stops[+b.dataset.i];
   document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});
@@ -360,10 +363,10 @@ document.getElementById('s-steden').addEventListener('click',e=>{
 });
 
 /* routing */
-const SUBS=['steden','activiteiten','feesten'],TABS=['vluchten','paklijst','visa','weer'];
+const SUBS=['route','steden','activiteiten','feesten'],TABS=['vluchten','paklijst','visa','weer'];
 function route(){
   let h=location.hash.slice(1);
-  if(!SUBS.includes(h)&&!TABS.includes(h))h='steden';
+  if(!SUBS.includes(h)&&!TABS.includes(h))h='route';
   const tab=SUBS.includes(h)?'route':h;
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+tab);
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
@@ -371,7 +374,8 @@ function route(){
     document.querySelectorAll('.sub').forEach(s=>s.hidden=s.id!=='s-'+h);
     document.querySelectorAll('.seg a').forEach(a=>a.classList.toggle('on',a.dataset.sub===h));
     initMap();if(map)setTimeout(()=>map.invalidateSize(),0);
-    if(h==='activiteiten')loadPhotos();
+    if(h==='activiteiten')loadPhotos(D.activities,'ph',0);
+    if(h==='steden')loadPhotos(D.cities,'cph',1);
   }
 }
 window.addEventListener('hashchange',()=>{route();if(!SUBS.includes(location.hash.slice(1)))window.scrollTo(0,0)});
