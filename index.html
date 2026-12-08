@@ -270,15 +270,18 @@ async function wikiImg(titles){
 }
 function loadPhotos(){
   if(photosLoaded)return;photosLoaded=true;
-  D.activities.forEach(async(a,i)=>{
-    const res=a.img?{src:a.img,page:''}:await wikiImg(a.wiki||[]);
-    if(!res)return;
+  D.activities.forEach((a,i)=>{
     const box=document.getElementById('ph'+i);
-    const img=new Image();img.alt=a.name;img.loading='lazy';img.referrerPolicy='no-referrer';
-    img.onload=()=>img.classList.add('ok');
-    img.onerror=()=>img.remove();
-    img.src=res.src;box.appendChild(img);
-    if(res.page){const l=document.createElement('a');l.className='cr';l.href=res.page;l.target='_blank';l.rel='noopener';l.textContent='Wikipedia';box.appendChild(l);}
+    const show=(src,label,href,onfail)=>{
+      const img=new Image();img.alt=a.name;img.decoding='async';
+      img.onload=()=>img.classList.add('ok');
+      img.onerror=()=>{img.remove();cr.remove();if(onfail)onfail();};
+      const cr=document.createElement('a');cr.className='cr';cr.textContent=label;
+      if(href){cr.href=href;cr.target='_blank';cr.rel='noopener';}
+      img.src=src;box.appendChild(img);box.appendChild(cr);
+    };
+    const wiki=async()=>{const r=await wikiImg(a.wiki||[]);if(r)show(r.src,'Wikipedia',r.page);};
+    if(a.img)show(a.img,a.by?('Foto: '+a.by):'Foto',a.byLink||'',wiki);else wiki();
   });
 }
 
