@@ -1,0 +1,116 @@
+// Alle inhoud van de site staat in dit bestand. Pas hier iets aan en de site volgt vanzelf.
+window.ZOA = {
+
+countries: [
+  {id:'th', name:'Thailand',  color:'#e09a00', when:'16 feb – 5 mrt'},
+  {id:'kh', name:'Cambodja',  color:'#c9472b', when:'5 – 18 mrt'},
+  {id:'vn', name:'Vietnam',   color:'#d22b3f', when:'18 mrt – 6 apr'},
+  {id:'id', name:'Indonesië', color:'#0e8a69', when:'6 – 26 apr'}
+],
+
+// Stops in volgorde. hop: true = je vliegt naar deze stop (stippellijn op de kaart).
+stops: [
+  {c:'th', name:'Bangkok',            dates:'16–19 feb',      n:3, lat:13.75, lng:100.50, hop:true, desc:'Landen rond zes uur \'s avonds. Tempels, streetfood en een avond Muay Thai.'},
+  {c:'th', name:'Koh Tao',            dates:'19–25 feb',      n:6, lat:10.10, lng:99.84,  desc:'Open Water-duikbrevet halen en wennen aan het eilandleven rond Sairee Beach.'},
+  {c:'th', name:'Koh Phangan',        dates:'25–28 feb',      n:3, lat:9.73,  lng:100.01, desc:'Junglefeesten en rustige baaien in het noorden van het eiland.'},
+  {c:'th', name:'Khao Sok',           dates:'28 feb – 2 mrt', n:2, lat:8.91,  lng:98.53,  desc:'Regenwoud en drijvende huisjes op het Cheow Lan-meer.'},
+  {c:'th', name:'Krabi · Ao Nang',    dates:'2–5 mrt',        n:3, lat:8.03,  lng:98.82,  desc:'Uitvalsbasis voor Railay Beach, eilandhoppen en klimmen.'},
+  {c:'kh', name:'Siem Reap',          dates:'5–8 mrt',        n:3, lat:13.36, lng:103.86, hop:true, desc:'Angkor Wat bij zonsopgang, Ta Prohm en Angkor Thom.'},
+  {c:'kh', name:'Kampot',             dates:'8–11 mrt',       n:3, lat:10.61, lng:104.18, desc:'Relaxt riviersteedje met peperplantages en het Bokor-gebergte. Lange reisdag erheen.'},
+  {c:'kh', name:'Koh Rong',           dates:'11–15 mrt',      n:4, lat:10.72, lng:103.24, desc:'Witte stranden en \'s nachts zwemmen tussen lichtgevend plankton.'},
+  {c:'kh', name:'Phnom Penh',         dates:'15–18 mrt',      n:3, lat:11.56, lng:104.92, desc:'Het Tuol Sleng-museum en de Killing Fields.'},
+  {c:'vn', name:'Hoi An',             dates:'18–22 mrt',      n:4, lat:15.88, lng:108.33, hop:true, desc:'Lantaarnstad, kleermakers en fietsen naar het strand.'},
+  {c:'vn', name:'Hue',                dates:'22–24 mrt',      n:2, lat:16.46, lng:107.59, desc:'De keizerlijke citadel en de tombes langs de Parfumrivier.'},
+  {c:'vn', name:'Phong Nha',          dates:'24–26 mrt',      n:2, lat:17.59, lng:106.28, desc:'Enorme grotten in nationaal park Phong Nha-Ke Bang.'},
+  {c:'vn', name:'Ninh Binh',          dates:'26–28 mrt',      n:2, lat:20.25, lng:105.97, desc:'Per roeibootje tussen de kalksteenrotsen van Tam Coc en Trang An.'},
+  {c:'vn', name:'Cat Ba · Lan Ha Bay',dates:'28–30 mrt',      n:2, lat:20.73, lng:107.05, opt:true, desc:'Kajakken tussen de karsteilanden, rustiger dan Ha Long Bay.'},
+  {c:'vn', name:'Ha Giang-loop',      dates:'30 mrt – 3 apr', n:4, lat:22.82, lng:104.98, desc:'Vier dagen door de bergen achterop bij een easy rider, slapen in homestays.'},
+  {c:'vn', name:'Hanoi',              dates:'3–6 apr',        n:3, lat:21.03, lng:105.85, desc:'Oude wijk, egg coffee en Ta Hien-bierstraat.'},
+  {c:'id', name:'Yogyakarta',         dates:'6–10 apr',       n:4, lat:-7.80, lng:110.36, hop:true, desc:'Borobudur bij zonsopgang en Prambanan.'},
+  {c:'id', name:'Bromo & Ijen',       dates:'10–13 apr',      n:3, lat:-7.94, lng:112.95, desc:'Zonsopgang boven de Bromo en het blauwe vuur in de Ijen-krater.'},
+  {c:'id', name:'Lombok · Gili\'s',   dates:'13–17 apr',      n:4, lat:-8.35, lng:116.04, desc:'Met de ferry via Bali. Snorkelen en strandleven op de Gili-eilanden.'},
+  {c:'id', name:'Rinjani',            dates:'17–20 apr',      n:3, lat:-8.41, lng:116.46, desc:'Meerdaagse trektocht naar de kraterrand.'},
+  {c:'id', name:'Komodo · Labuan Bajo',dates:'20–26 apr',     n:6, lat:-8.49, lng:119.89, opt:true, desc:'Komodovaranen, Pink Beach en manta\'s. Boottocht vanaf Lombok of vliegen.'}
+],
+
+// Foto's komen automatisch van Wikipedia (wiki = titel van het artikel, meerdere = reserve).
+activities: [
+  {c:'vn', name:'Ha Giang-loop', where:'Noord-Vietnam', when:'30 mrt – 3 apr', wiki:['Ha_Giang_province'], text:'Een rondrit van drie à vier dagen langs de Ma Pi Leng-pas, rijstterrassen en kalksteenbergen tegen de Chinese grens. Je zit achterop bij een easy rider, een lokale chauffeur, en slaapt in homestays.', tip:'Warme laag mee: de ochtenden in de bergen zijn fris.'},
+  {c:'th', name:'Duiken op Koh Tao', where:'Koh Tao', when:'19–25 feb', wiki:['Ko_Tao'], text:'Koh Tao is een van de goedkoopste plekken ter wereld om je Open Water-brevet te halen. De cursus duurt drie à vier dagen; daarna kun je fun dives doen bij Chumphon Pinnacle of Sail Rock.', tip:'Boek de cursus ter plekke en vergelijk een paar duikscholen.'},
+  {c:'th', name:'Cheow Lan-meer', where:'Khao Sok', when:'28 feb – 2 mrt', wiki:['Khao_Sok_National_Park'], text:'Een stuwmeer midden in een van de oudste regenwouden ter wereld, met kalksteenrotsen die uit het water steken. Slapen in drijvende huisjes, kajakken en \'s ochtends gibbons horen.', tip:''},
+  {c:'th', name:'Railay', where:'Krabi', when:'2–5 mrt', wiki:['Railay_Beach'], text:'Schiereiland dat alleen per longtailboot bereikbaar is, omringd door kliffen. Wereldberoemd om rotsklimmen boven het water, ook voor beginners met een gids.', tip:''},
+  {c:'kh', name:'Angkor', where:'Siem Reap', when:'5–8 mrt', wiki:['Angkor_Wat'], text:'Het grootste religieuze complex ter wereld. Zonsopgang bij Angkor Wat, de gezichten van de Bayon en de wortels die Ta Prohm overwoekeren. Huur een tuktuk of fiets voor een dag of drie.', tip:'Koop de pas alleen bij het officiële ticketkantoor.'},
+  {c:'kh', name:'Lichtgevend plankton', where:'Koh Rong', when:'11–15 mrt', wiki:['Koh_Rong'], text:'Op donkere avonden licht het water op als je erin beweegt. Het mooist bij weinig maan, met een boottocht of gewoon vanaf een rustig strand.', tip:''},
+  {c:'vn', name:'Grotten van Phong Nha', where:'Phong Nha', when:'24–26 mrt', wiki:['Phong_Nha-Kẻ_Bàng_National_Park'], text:'Paradise Cave is kilometers lang en enorm hoog. In Dark Cave zwem en zip-line je, en er zijn meerdaagse grottochten voor wie meer wil.', tip:''},
+  {c:'vn', name:'Trang An & Tam Coc', where:'Ninh Binh', when:'26–28 mrt', wiki:['Tràng_An_Scenic_Landscape_Complex','Tam_Cốc-Bích_Động'], text:'Met een roeibootje door grotten en langs rijstvelden tussen steile kalksteenrotsen. Ook wel Ha Long Bay op land genoemd.', tip:'Huur een fiets en klim naar Hang Mua voor het uitzicht.'},
+  {c:'vn', name:'Kajakken in Lan Ha Bay', where:'Cat Ba', when:'28–30 mrt', opt:true, wiki:['Lan_Ha_Bay','Cat_Ba_Island'], text:'Hetzelfde karstlandschap als Ha Long Bay, maar met veel minder boten. Vanaf Cat Ba een dagtocht met kajakken en zwemmen.', tip:'In maart kan het heiig zijn.'},
+  {c:'id', name:'Borobudur bij zonsopgang', where:'Yogyakarta', when:'6–10 apr', wiki:['Borobudur'], text:'De grootste boeddhistische tempel ter wereld, met vulkanen op de achtergrond. Combineer met de hindoeïstische tempels van Prambanan.', tip:''},
+  {c:'id', name:'Zonsopgang bij de Bromo', where:'Oost-Java', when:'10–13 apr', wiki:['Mount_Bromo'], text:'Midden in de nacht op pad naar een uitkijkpunt boven een zee van zand en rokende kraters. Daarna loop je zelf naar de kraterrand.', tip:'Bij zonsopgang is het koud: jas en muts mee.'},
+  {c:'id', name:'Blauw vuur van Ijen', where:'Oost-Java', when:'10–13 apr', wiki:['Ijen'], text:'Nachtelijke klim naar een krater met brandend zwavelgas en een turquoise zuurmeer. Een gasmasker krijg je van de gids.', tip:''},
+  {c:'id', name:'Rinjani-trek', where:'Lombok', when:'17–20 apr', wiki:['Mount_Rinjani'], text:'Twee of drie dagen klimmen naar de kraterrand met uitzicht op het kratermeer Segara Anak, en eventueel door naar de top op 3.726 meter.', tip:'Het park is van januari tot eind maart dicht; boeken via de eRinjani-app.'},
+  {c:'id', name:'Gili-eilanden', where:'Lombok', when:'13–17 apr', wiki:['Gili_Islands'], text:'Drie autovrije eilandjes. Gili T is het sociaalst, Gili Air en Meno rustiger. Snorkelen met schildpadden vlak voor de kust.', tip:''},
+  {c:'id', name:'Komodo', where:'Labuan Bajo', when:'20–26 apr', opt:true, wiki:['Komodo_National_Park'], text:'Komodovaranen in het wild, het roze strand van Pink Beach en duiken of snorkelen met manta\'s. Te bereiken met een meerdaagse boottocht vanaf Lombok.', tip:''}
+],
+
+parties: [
+  {c:'th', name:'Full Moon Party', where:'Haad Rin, Koh Phangan', when:'22 februari 2027', type:'Festival', text:'Het origineel: duizenden mensen op één strand, een dozijn geluidsinstallaties, vuurshows en UV-verf tot zonsopgang.', fit:'Valt in de Koh Tao-dagen. Met de ferry is het ongeveer een uur naar Koh Phangan. Check de datum vlak van tevoren.', safety:'Neem weinig cash en je telefoon liever niet mee, en ga niet dronken zwemmen.', link:'https://www.fullmoonpartythailand.com/dates'},
+  {c:'th', name:'Half Moon & junglefeesten', where:'Koh Phangan', when:'Tussen de volle manen door', type:'Junglefeest', text:'Feesten in de jungle tussen de volle manen door, dus er is meestal wel iets te doen.', fit:'Past bij jullie dagen op Koh Phangan.', safety:'', link:''},
+  {c:'th', name:'Strandbars van Sairee', where:'Koh Tao', when:'Elke avond', type:'Strandbars', text:'Strandbars met vuurshows en sunset-dj\'s, een vaste kroegentocht en junglefeesten met gratis taxi\'s vanaf de hostels.', fit:'Zes avonden Koh Tao.', safety:'', link:''},
+  {c:'th', name:'Khao San Road', where:'Bangkok', when:'Elke avond', type:'Uitgaansstraat', text:'Backpackersstraat vol bars, buckets en streetfood. Toeristisch, maar de makkelijkste plek om de eerste avonden mensen te leren kennen.', fit:'Eerste dagen van de reis.', safety:'', link:''},
+  {c:'kh', name:'Pub Street', where:'Siem Reap', when:'Elke avond', type:'Uitgaansstraat', text:'Bars en goedkope cocktails na een dag tempels.', fit:'Op de route.', safety:'', link:''},
+  {c:'kh', name:'Police Beach', where:'Koh Touch, Koh Rong', when:'Woensdag en zaterdag', type:'Strandfeest', text:'Strandfeesten tot de ochtend, het dichtst bij een Full Moon Party in Cambodja.', fit:'Vier nachten Koh Rong, dus minstens één feestavond.', safety:'', link:''},
+  {c:'vn', name:'Ta Hien-bierstraat', where:'Hanoi', when:'Elke avond', type:'Uitgaansstraat', text:'Plastic krukjes, goedkoop bier en een propvolle straat die \'s avonds een feestzone wordt.', fit:'Rond de Ha Giang-loop.', safety:'', link:''},
+  {c:'vn', name:'Homestay-avonden', where:'Ha Giang-loop', when:'Elke avond van de tour', type:'Groepsavond', text:'Groepsdiners, karaoke en rijstwijn (happy water) met je tourgroep en de rijders. Vaak de gezelligste avonden van de reis.', fit:'Zit bij de tour in.', safety:'Rijstwijn en bergwegen gaan niet samen: nog een reden voor easy riders.', link:''},
+  {c:'id', name:'Feestrotatie op Gili T', where:'Gili Trawangan', when:'Elke avond, steeds een andere bar', type:'Strandbars', text:'Klein eiland waar elke avond één zaak het late feest heeft, dus iedereen komt op dezelfde plek uit.', fit:'Vier nachten Lombok en Gili\'s.', safety:'De drugswetten in Indonesië zijn extreem streng: neem niets aan.', link:''}
+],
+
+// status: 'Geboekt' of 'Nog boeken'. Nieuwe vlucht? Kopieer een regel en vul in.
+flights: [
+  {status:'Geboekt',    date:'15 feb', from:'Amsterdam', fromCode:'AMS', to:'Bangkok',    toCode:'BKK', dep:'20:35', arr:'18:25 (+1)', airline:'Air India', number:'AI156', duration:'15u 50m', baggage:'23 kg ruim + handbagage', note:''},
+  {status:'Nog boeken', date:'5 mrt',  from:'Phuket',    fromCode:'HKT', to:'Siem Reap',  toCode:'SAI', dep:'', arr:'', airline:'Thai AirAsia', number:'', duration:'', baggage:'', note:'Eén vlucht per dag, vroeg boeken. De landgrens is dicht.'},
+  {status:'Nog boeken', date:'18 mrt', from:'Phnom Penh',fromCode:'PNH', to:'Da Nang',    toCode:'DAD', dep:'', arr:'', airline:'', number:'', duration:'', baggage:'', note:'Direct met Air Cambodia, of goedkoper via Ho Chi Minh City.'},
+  {status:'Nog boeken', date:'6 apr',  from:'Hanoi',     fromCode:'HAN', to:'Yogyakarta', toCode:'YIA', dep:'', arr:'', airline:'', number:'', duration:'', baggage:'', note:'Met overstap, bijvoorbeeld in Kuala Lumpur.'},
+  {status:'Nog boeken', date:'begin mei', from:'Bali',   fromCode:'DPS', to:'Amsterdam',  toCode:'AMS', dep:'', arr:'', airline:'', number:'', duration:'', baggage:'', note:'Datum volgt.'}
+],
+
+visas: [
+  {c:'th', type:'Visumvrij', stay:'30 dagen', cost:'Gratis', how:'Stempel bij aankomst. Vul binnen 3 dagen voor aankomst de Thailand Digital Arrival Card (TDAC) online in.', note:'Sinds 15 september 2026 is visumvrij 30 dagen. Jullie zitten er 17 dagen.', link:'https://www.tatnews.org/2026/09/thailand-introduces-new-30-day-and-15-day-visa-exemption-rules-from-15-september/'},
+  {c:'kh', type:'E-visum', stay:'30 dagen', cost:'$30', how:'E-visum via evisa.gov.kh. Daarnaast binnen 7 dagen voor aankomst de Cambodia e-Arrival Card invullen (arrival.gov.kh).', note:'', link:'https://www.evisa.gov.kh'},
+  {c:'vn', type:'Visumvrij', stay:'45 dagen', cost:'Gratis', how:'Stempel bij aankomst. Paspoort minimaal 6 maanden geldig; houd een vervolgticket bij de hand.', note:'Regeling geldt tot 14 augustus 2028. Jullie zitten er 19 dagen.', link:'https://vnembassy-jp.org/en/node/3418'},
+  {c:'id', type:'e-VOA', stay:'30 dagen', cost:'IDR 500.000 (ca. €28)', how:'Online via evisa.imigrasi.go.id, tot 90 dagen vooraf. Daarnaast de All Indonesia-aankomstkaart invullen.', note:'Er is een prijsverhoging voorgesteld; check vlak voor vertrek.', link:'https://evisa.imigrasi.go.id'}
+],
+
+// Klimaatgemiddelden voor de periode dat jullie er zijn (ca.), geen voorspelling.
+weather: [
+  ['Bangkok','feb',33,24,'Droog','Heet en zonnig.','th'],
+  ['Koh Tao','feb',30,25,'Droog','Beste tijd aan de Golf, rustige zee.','th'],
+  ['Koh Phangan','feb',30,25,'Droog','','th'],
+  ['Khao Sok','mrt',33,22,'Soms een bui','Benauwd in het regenwoud.','th'],
+  ['Krabi','mrt',33,24,'Droog','','th'],
+  ['Siem Reap','mrt',35,23,'Droog','Begin vroeg, rond het middaguur is het heet.','kh'],
+  ['Kampot','mrt',33,24,'Droog','','kh'],
+  ['Koh Rong','mrt',32,25,'Droog','','kh'],
+  ['Phnom Penh','mrt',35,25,'Droog','','kh'],
+  ['Hoi An','mrt',27,21,'Droog','Aangenaam, de zee is nog fris.','vn'],
+  ['Hue','mrt',26,20,'Soms motregen','','vn'],
+  ['Phong Nha','mrt',26,19,'Soms motregen','','vn'],
+  ['Ninh Binh','mrt',23,18,'Grijs, motregen','Trui mee voor de avond.','vn'],
+  ['Cat Ba','mrt',22,18,'Vaak heiig','Uitzicht kan tegenvallen.','vn'],
+  ['Ha Giang','apr',27,18,'Wisselvallig','In de bergen \'s nachts rond 12 °C.','vn'],
+  ['Hanoi','apr',28,21,'Wisselvallig','Warmt op richting de zomer.','vn'],
+  ['Yogyakarta','apr',31,23,'Middagbuien','Eind van het regenseizoen.','id'],
+  ['Bromo','apr',18,6,'Droog in de ochtend','Op het uitkijkpunt bij zonsopgang rond 5 °C.','id'],
+  ['Lombok · Gili\'s','apr',31,24,'Laatste buien','','id'],
+  ['Rinjani','apr',22,5,'Kans op bewolking','Op de kraterrand \'s nachts rond 0–5 °C.','id'],
+  ['Labuan Bajo','apr',32,24,'Droog','Begin van het droge seizoen.','id']
+],
+
+packing: {
+  'Documenten':['Paspoort (nog 6+ maanden geldig)','Kopieën paspoort (papier + cloud)','Gegevens reisverzekering','Betaalpas + reserve-creditcard','Rijbewijs + internationaal rijbewijs','Vaccinatieboekje','Pasfoto\'s (voor visa)','Een paar schone dollarbiljetten'],
+  'Kleding':['T-shirts','Korte broeken','Dunne lange broek','Zwembroek','Ondergoed','Sokken','Warme laag voor Ha Giang, Bromo & Rinjani','Regenjas','Wandelschoenen','Sandalen / slippers','Pet','Tempeloutfit (knieën & schouders bedekt)'],
+  'Toiletspullen':['Tandenborstel & tandpasta','Deodorant','Rifveilige zonnebrand','Muggenspray (DEET)','Sneldrogende handdoek','Shampoo bar','Scheermes'],
+  'Gezondheid':['EHBO-set','Medicijnen (volgens advies reiskliniek)','ORS (rehydratiezouten)','Blarenpleisters','Handgel'],
+  'Tech':['Telefoon + oplader','Powerbank','Wereldstekker','Oordopjes / koptelefoon','Waterdicht telefoonhoesje','Camera / GoPro'],
+  'Uitrusting':['Backpack (40–50 L)','Dagrugzak','Packing cubes','Dry bag','Hangslot','Hoofdlamp (Bromo, Ijen & Rinjani)','Slaapmasker & oordoppen','Herbruikbare waterfles','Zonnebril']
+}
+};

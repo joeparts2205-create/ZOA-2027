@@ -3,206 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route Zuidoost-Azië 2027</title>
-<meta name="claude:search" content="Een reisroute van ongeveer tien weken door Thailand, Cambodja, Vietnam en Indonesië, als overzicht om te delen. Bovenaan een getekend panorama met kalksteenrotsen, tempeltorens, bergen en een vulkaan, daaronder een balk met de verdeling per land en per land een lijst met stops, data en aantal nachten. Vergelijkbaar met een reisschema of itinerary.">
+<title>Zuidoost-Azië 2027</title>
+<meta name="description" content="Route, vluchten, paklijst, visa en weer voor tien weken backpacken door Thailand, Cambodja, Vietnam en Indonesië.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-/* VOICE everyday travel overview, warm and clear, to share with family and friends
-   IDEA a long-distance travel itinerary card: one line of stops across four countries
-   PICTURE sunset panorama: Thai karsts and longtail, Angkor towers, Ha Giang ridges, smoking volcano
-   COLOUR white / night ground, sunset sky; saffron TH, terracotta KH, lantern red VN, volcano green ID
+/* VOICE everyday travel companion for two backpackers and the people following them
+   IDEA a travel guide's route map with tabbed reference pages behind it
+   PICTURE the route itself on a real map, numbered stops, flights dashed
+   COLOUR white / night ground, sunset coral for the app chrome; saffron TH, terracotta KH, lantern red VN, volcano green ID
    TYPE Familjen Grotesk 700 + Figtree
-   LAYOUT title band, full-bleed panorama, proportional country bar, country sections as schedules with hanging dates; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#18212b,#edf1f4);--soft:light-dark(#5a6470,#a3adb8);--line:light-dark(#e6e2da,#263140);--tint:light-dark(#f6f3ee,#161e28);
---th:light-dark(#d99400,#f0b42e);--kh:light-dark(#c2462a,#ec7a5c);--vn:light-dark(#cf2a3c,#f06473);--id:light-dark(#0e8566,#3cc49d);
---sky1:light-dark(#ffe2b0,#0f1d3a);--sky2:light-dark(#ff8a5b,#2c3c6e);--sun:light-dark(#fff3d6,#e9eef8);--far:light-dark(#ef9c73,#33456f);--mid:light-dark(#b9566a,#24315a);--near:light-dark(#4a2238,#121a33);--sea1:light-dark(#f0866a,#22335e);--sea2:light-dark(#7b3550,#0d1530)}
+   LAYOUT sticky tab bar, map full width on Route, sub-tabs below; other tabs are single content pages; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141b);--ink:light-dark(#18212b,#edf1f4);--soft:light-dark(#5b6571,#a3adb8);--line:light-dark(#e7e3dc,#263140);--tint:light-dark(#f7f4ef,#17202a);--acc:light-dark(#e2553a,#ff7a5c);--onacc:#fff;
+--th:#e09a00;--kh:#c9472b;--vn:#d22b3f;--id:#0e8a69}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{padding-bottom:20px}
-.top .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
-.top h1{font-size:clamp(36px,6vw,56px)}
-.top p{margin:10px 0 0;color:var(--soft);font-size:17px;max-width:36em}
-.facts{display:flex;gap:28px;flex-wrap:wrap}
-.facts div{display:flex;flex-direction:column}
-.facts b{font-family:"Familjen Grotesk",sans-serif;font-size:32px;line-height:1;white-space:nowrap}
-.facts span{color:var(--soft);font-size:14px}
+.bar{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+.brand{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:flex;gap:3px}.brand i b{width:6px;height:18px;border-radius:2px;background:var(--c)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;padding:16px 14px;font-weight:600;font-size:15px;color:var(--soft);border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--acc)}
+@media(max-width:700px){.bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}.brand{padding:10px 16px 0}.tabs{margin:0;padding:0 8px}.tabs a{padding:10px 10px 12px}}
 </style>
-<header class="band top">
+<header class="bar">
   <div class="wrap">
-    <div>
-      <h1>Zuidoost-Azië 2027</h1>
-      <p>Tien weken met de rugzak door Thailand, Cambodja, Vietnam en Indonesië. Vertrek 15 februari, terug begin mei.</p>
-    </div>
-    <div class="facts">
-      <div><b>4</b><span>landen</span></div>
-      <div><b>21</b><span>stops</span></div>
-      <div><b>~11</b><span>weken</span></div>
-    </div>
+    <a class="brand" href="#steden"><i><b style="--c:var(--th)"></b><b style="--c:var(--kh)"></b><b style="--c:var(--vn)"></b><b style="--c:var(--id)"></b></i>ZOA 2027</a>
+    <nav class="tabs" aria-label="Onderdelen">
+      <a href="#steden" data-tab="route">Route</a>
+      <a href="#vluchten" data-tab="vluchten">Vluchten</a>
+      <a href="#paklijst" data-tab="paklijst">Paklijst</a>
+      <a href="#visa" data-tab="visa">Visa</a>
+      <a href="#weer" data-tab="weer">Weer</a>
+    </nav>
   </div>
 </header>
 
 <style>
-.pano{position:relative;height:clamp(220px,34vw,400px);overflow:hidden}
-.pano svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.smoke{animation:drift 9s ease-in-out infinite alternate;transform-origin:center}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(18px)}}
+#map{height:clamp(340px,58vh,620px);background:var(--tint);z-index:1}
+.pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:700 12px Figtree,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pin.opt{background:#fff;color:var(--c);border:2px dashed var(--c)}
+.leaflet-tooltip{font:14px Figtree,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:16px;padding-bottom:0}
+.legend button{border:0;background:none;padding:6px 0;display:flex;align-items:center;gap:8px;font-weight:600}
+.legend button span{font-weight:400;color:var(--soft);white-space:nowrap}
+.legend .key{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--soft)}
+.legend .key em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.legend .key i{display:inline-block;width:26px;border-top:3px solid var(--soft)}
+.legend .key i.f{border-top-style:dashed}
+.seg{display:inline-flex;background:var(--tint);border-radius:10px;padding:4px;gap:4px;margin:22px 0 24px;flex-wrap:wrap}
+.seg a{text-decoration:none;padding:9px 18px;border-radius:7px;font-weight:600;color:var(--soft)}
+.seg a.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.view[hidden],.sub[hidden]{display:none}
 </style>
-<div class="pano" aria-hidden="true">
-<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
-  </defs>
-  <rect width="1200" height="400" fill="url(#sky)"/>
-  <circle cx="830" cy="250" r="70" fill="var(--sun)" opacity=".9"/>
-  <!-- far ridges -->
-  <path d="M0 300 C120 270 200 285 300 275 C420 262 520 290 640 270 C760 250 840 280 960 262 C1060 248 1140 270 1200 260 L1200 320 L0 320Z" fill="var(--far)"/>
-  <!-- Thailand karsts -->
-  <path d="M40 320 C40 240 60 200 90 196 C122 192 130 250 128 320Z M150 320 C150 268 165 238 188 236 C212 234 218 280 216 320Z" fill="var(--mid)"/>
-  <path d="M95 330 C95 260 112 230 132 230 C156 230 160 282 158 330Z" fill="var(--near)"/>
-  <!-- Angkor -->
-  <g fill="var(--mid)">
-    <rect x="300" y="300" width="200" height="22"/>
-    <rect x="320" y="284" width="160" height="18"/>
-    <path d="M335 286 C335 262 342 250 350 236 C358 250 365 262 365 286Z"/>
-    <path d="M435 286 C435 262 442 250 450 236 C458 250 465 262 465 286Z"/>
-    <path d="M380 286 C380 240 390 220 400 196 C410 220 420 240 420 286Z"/>
-    <path d="M360 286 C360 268 366 258 372 248 C378 258 384 268 384 286Z"/>
-    <path d="M416 286 C416 268 422 258 428 248 C434 258 440 268 440 286Z"/>
-  </g>
-  <!-- Ha Giang ridges -->
-  <path d="M560 320 L630 232 L680 280 L740 210 L810 300 L840 320Z" fill="var(--mid)"/>
-  <path d="M600 330 L670 270 L720 300 L770 262 L830 330Z" fill="var(--near)"/>
-  <path d="M640 318 C680 300 700 312 730 296 C756 283 772 292 800 280" stroke="var(--sun)" stroke-width="2" fill="none" stroke-dasharray="6 6" opacity=".7"/>
-  <!-- volcano -->
-  <g class="smoke" fill="var(--sun)" opacity=".55">
-    <circle cx="1028" cy="140" r="16"/><circle cx="1050" cy="122" r="22"/><circle cx="1082" cy="108" r="18"/><circle cx="1110" cy="96" r="13"/>
-  </g>
-  <path d="M900 330 L1000 178 C1012 168 1038 168 1050 178 L1160 330Z" fill="var(--mid)"/>
-  <path d="M1000 178 C1012 168 1038 168 1050 178 L1036 196 L1014 196Z" fill="var(--near)" opacity=".5"/>
-  <!-- sea -->
-  <rect x="0" y="318" width="1200" height="82" fill="url(#sea)"/>
-  <g stroke="var(--sun)" stroke-width="2" opacity=".35">
-    <path d="M760 336 H900"/><path d="M790 352 H870"/><path d="M810 368 H850"/><path d="M60 344 H140"/><path d="M500 360 H560"/>
-  </g>
-  <!-- longtail boat -->
-  <g fill="var(--near)">
-    <path d="M190 356 L300 356 C292 370 280 374 210 374 C198 370 192 364 190 356Z"/>
-    <path d="M296 356 L312 336 L316 338 L302 358Z"/>
-    <rect x="236" y="342" width="22" height="14" rx="2"/>
-  </g>
-</svg>
-</div>
+<main>
+<section class="view" id="v-route">
+  <div id="map" role="img" aria-label="Kaart met de route door Thailand, Cambodja, Vietnam en Indonesië"></div>
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="legend" id="legend"></div>
+      <div class="seg" role="tablist">
+        <a href="#steden" data-sub="steden">Steden</a>
+        <a href="#activiteiten" data-sub="activiteiten">Activiteiten</a>
+        <a href="#feesten" data-sub="feesten">Feesten</a>
+      </div>
 
 <style>
-.bar{padding-top:22px;padding-bottom:8px}
-.legs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
-.legs li{display:flex;flex-direction:column;gap:6px}
-.legs a{display:block;text-decoration:none;color:inherit}
-.legs i{display:block;height:12px;border-radius:3px;background:var(--c)}
-.legs li.buf i{background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);border:1px solid var(--line)}
-.legs b{display:block;font-size:15px;line-height:1.2}
-.legs span{color:var(--soft);font-size:13px;white-space:nowrap}
-@media(max-width:600px){.legs{flex-wrap:wrap;row-gap:12px}.legs li{flex:1 1 40%!important}}
+.country{margin-bottom:34px}
+.country h2{font-size:30px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.country h2 .dot{width:14px;height:14px}
+.country h2 span{font-family:Figtree,sans-serif;font-size:16px;font-weight:500;color:var(--soft);letter-spacing:0}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:44px 150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.stop .no{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;border:0;margin-top:2px}
+.stop.opt .no{background:transparent;color:var(--c);border:2px dashed var(--c)}
+.stop .d{font-family:"Familjen Grotesk",sans-serif;font-size:20px;line-height:1.15;white-space:nowrap}
+.stop .d small{display:block;font-family:Figtree,sans-serif;font-size:14px;color:var(--soft);margin-top:3px}
+.stop h3{font-size:21px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.stop p{margin:4px 0 0;max-width:62ch}
+.tag{font-family:Figtree,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;padding:1px 9px;border-radius:999px;border:1.5px dashed var(--c,var(--soft));color:var(--ink)}
+.showmap{border:0;background:none;padding:0;margin-top:6px;font-size:14px;font-weight:600;color:var(--acc)}
+@media(max-width:600px){.stop{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.stop .d{grid-column:2;font-size:17px}.stop .d small{display:inline;margin-left:8px}.stop>div:last-child{grid-column:2}}
 </style>
-<nav class="band bar" aria-label="Landen">
-  <ol class="wrap legs" id="legs"></ol>
-</nav>
+      <div class="sub" id="s-steden"></div>
 
 <style>
-.country{border-top:1px solid var(--line)}
-.chead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
-.chead h2{font-size:clamp(32px,4.5vw,46px);display:flex;align-items:center;gap:14px}
-.chead h2::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--c);flex:none}
-.chead p{margin:8px 0 0;color:var(--soft);max-width:40em}
-.chead .when{font-family:"Familjen Grotesk",sans-serif;font-size:20px;white-space:nowrap;color:var(--c)}
-.stops{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.stop{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.stop:last-child{border-bottom:0}
-.d{font-family:"Familjen Grotesk",sans-serif;font-size:22px;line-height:1.1;white-space:nowrap}
-.d small{display:block;font-family:Figtree,sans-serif;font-size:14px;color:var(--soft);margin-top:4px}
-.stop h3{font-size:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.tag{font-family:Figtree,sans-serif;font-size:13px;font-weight:600;letter-spacing:0;padding:2px 10px;border-radius:999px;border:1.5px dashed var(--c);color:var(--ink)}
-.stop p{margin:6px 0 0;max-width:60ch}
-.stop.opt h3{color:var(--soft)}
-.hop{display:flex;align-items:center;gap:14px;margin-top:20px;padding:14px 18px;background:var(--tint);border-radius:10px;font-size:15px}
-.hop svg{width:22px;height:22px;flex:none;fill:var(--c)}
-.hop b{white-space:nowrap}
-@media(max-width:600px){.stop{grid-template-columns:1fr;gap:6px}.d{font-size:19px}.d small{display:inline;margin:0 0 0 8px}.chead{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.act{background:var(--tint);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.act .ph{aspect-ratio:16/10;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));position:relative}
+.act .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.act .ph img.ok{opacity:1}
+.act .ph .cr{position:absolute;right:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;text-decoration:none}
+.act .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.act h3{font-size:22px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.act .meta{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.act p{margin:0}
+.act .tip{font-size:14.5px;border-left:3px solid var(--c);padding-left:10px;margin-top:4px}
+.party{background:var(--tint);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--c)}
+.party .meta{font-size:14px;color:var(--soft)}
+.party .when{font-weight:600}
+.party p{margin:0}
+.party .fit{font-size:14.5px;background:var(--bg);border-radius:8px;padding:8px 12px}
+.party .warn{font-size:14.5px;color:var(--soft)}
+.party a{font-size:14px;font-weight:600;color:var(--acc)}
 </style>
-<main id="main"></main>
-
-<style>
-.foot{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px 40px}
-.foot h3{font-size:20px;color:var(--ink);margin-bottom:6px}
-.foot p{margin:0}
-</style>
-<footer class="band foot">
-  <div class="wrap">
-    <div><h3>Buffer, eind april – begin mei</h3><p>Ruimte om ergens langer te blijven, slecht weer op te vangen of nog een paar dagen Hong Kong te doen. Daarna terug naar huis, waarschijnlijk via Bali.</p></div>
-    <div><h3>Indicatief</h3><p>Alleen de vlucht heen staat vast. Binnen elk land regelen we alles ter plekke, dus data kunnen nog schuiven. Gestippelde stops zijn optioneel.</p></div>
+      <div class="sub" id="s-activiteiten" hidden><div class="cards" id="acts"></div><p class="soft" style="font-size:14px;margin-top:16px">Foto's via Wikipedia.</p></div>
+      <div class="sub" id="s-feesten" hidden><div class="cards" id="parties"></div></div>
+    </div>
   </div>
-</footer>
+</section>
 
+<style>
+.pagehead{margin-bottom:24px}
+.pagehead h1{font-size:clamp(32px,5vw,46px)}
+.pagehead p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.flights{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fl{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--tint);border-radius:14px;overflow:hidden}
+.fl .date{background:var(--ink);color:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.fl .date b{font-family:"Familjen Grotesk",sans-serif;font-size:26px;line-height:1.05}
+.fl.todo .date{background:transparent;color:var(--ink);border-right:2px dashed var(--line)}
+.fl .bd{padding:16px 20px}
+.fl .rt{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fl .rt b{font-family:"Familjen Grotesk",sans-serif;font-size:30px;line-height:1}
+.fl .rt small{display:block;font-size:14px;color:var(--soft);font-family:Figtree,sans-serif}
+.fl .ln{flex:1;min-width:40px;border-top:2px dashed var(--line);position:relative}
+.fl .st{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.fl .st.ok{background:color-mix(in srgb,var(--id) 18%,transparent);color:light-dark(#0b6b52,#57d3ad)}
+.fl .st.no{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 16px;margin-top:12px;font-size:15px}
+.kv span{display:block;color:var(--soft);font-size:13px}
+.fl .note{margin:10px 0 0;font-size:14.5px;color:var(--soft)}
+@media(max-width:560px){.fl{grid-template-columns:1fr}.fl .date{flex-direction:row;gap:10px;align-items:baseline;padding:10px 16px}.fl.todo .date{border-right:0;border-bottom:2px dashed var(--line)}.fl .rt b{font-size:24px}}
+</style>
+<section class="view band" id="v-vluchten" hidden>
+  <div class="wrap">
+    <div class="pagehead"><h1>Vluchten</h1><p>Alle vluchten op een rij. Binnen een land reizen we met bus, trein en boot.</p></div>
+    <ol class="flights" id="flights"></ol>
+  </div>
+</section>
+
+<style>
+.packtop{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-bottom:22px}
+.prog{flex:1 1 260px;max-width:460px}
+.prog .t{height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
+.prog .t i{display:block;height:100%;width:0;background:var(--acc);border-radius:5px;transition:width .4s}
+.prog b{font-family:"Familjen Grotesk",sans-serif;font-size:22px}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--tint)}
+.packs{columns:3 260px;column-gap:28px}
+.pcat{break-inside:avoid;margin-bottom:24px}
+.pcat h3{font-size:19px;display:flex;justify-content:space-between;margin-bottom:6px}
+.pcat h3 span{font-family:Figtree,sans-serif;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+.pi{display:flex;gap:12px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer}
+.pi:hover{background:var(--tint)}
+.pi input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.pi input:checked+span{color:var(--soft);text-decoration:line-through}
+</style>
+<section class="view band" id="v-paklijst" hidden>
+  <div class="wrap">
+    <div class="pagehead"><h1>Paklijst</h1><p>Vinkjes worden alleen op dit apparaat bewaard.</p></div>
+    <div class="packtop"><div class="prog"><div><b id="pcount">0</b> <span class="soft" id="ptotal"></span></div><div class="t"><i id="pbar"></i></div></div><button class="btn" id="preset" type="button">Alles uitvinken</button></div>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<style>
+.visas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.visa{background:var(--tint);border-radius:14px;padding:18px 20px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:10px}
+.visa h2{font-size:26px}
+.visa .big{display:flex;gap:20px;flex-wrap:wrap}
+.visa .big div span{display:block;font-size:13px;color:var(--soft)}
+.visa .big div b{font-size:17px;white-space:nowrap}
+.visa p{margin:0;font-size:15px}
+.visa .note{color:var(--soft);font-size:14.5px}
+.visa a{font-size:14px;font-weight:600;color:var(--acc)}
+.check{margin-top:28px;background:var(--tint);border-radius:14px;padding:18px 20px}
+.check h3{font-size:20px;margin-bottom:6px}
+.check ul{margin:0;padding-left:20px}
+</style>
+<section class="view band" id="v-visa" hidden>
+  <div class="wrap">
+    <div class="pagehead"><h1>Visa</h1><p>Wat je per land nodig hebt als Nederlander. Regels veranderen: check alles een paar weken voor vertrek.</p></div>
+    <div class="visas" id="visas"></div>
+    <div class="check"><h3>Voor elk land</h3><ul><li>Paspoort nog minimaal 6 maanden geldig na terugkomst.</li><li>Een paar lege pagina's in je paspoort voor stempels.</li><li>Bewijs van een vervolgticket bij de hand (screenshot is genoeg).</li></ul></div>
+  </div>
+</section>
+
+<style>
+.wtable{width:100%;border-collapse:collapse;font-size:15px}
+.wtable th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:8px 10px;border-bottom:1px solid var(--line)}
+.wtable td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wtable td.pl{font-weight:600;white-space:nowrap}
+.wtable td.pl .dot{margin-right:8px}
+.temp{display:grid;grid-template-columns:44px minmax(80px,1fr) 44px;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.temp .tr{position:relative;height:10px;background:var(--tint);border-radius:5px}
+.temp .tr i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#4fa3d9,#f2b134,#e2553a)}
+.temp span:first-child{text-align:right;color:var(--soft)}
+.temp span:last-child{font-weight:700}
+.wnote{color:var(--soft);font-size:14px}
+@media(max-width:700px){.wtable thead{display:none}.wtable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.wtable td{border:0;padding:0}.wtable td.tc{grid-column:1/-1}.wtable td.wn{grid-column:1/-1}}
+</style>
+<section class="view band" id="v-weer" hidden>
+  <div class="wrap">
+    <div class="pagehead"><h1>Weer</h1><p>Wat je per plek ongeveer kunt verwachten in de maand dat we er zijn. Klimaatgemiddelden, geen voorspelling.</p></div>
+    <div style="overflow-x:auto"><table class="wtable"><thead><tr><th>Plek</th><th>Maand</th><th>Min / max °C</th><th>Regen</th><th>Let op</th></tr></thead><tbody id="wbody"></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
-const plane='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>';
-const C=[
-{id:'thailand',name:'Thailand',c:'--th',when:'16 feb – 5 mrt',n:17,intro:'Golf van Thailand voor duiken en eilandleven, dan de jungle in en eindigen tussen de kalksteenkliffen van Krabi.',
- stops:[
-  ['16–19 feb',3,'Bangkok','Landen rond zes uur \'s avonds. Tempels, streetfood en een avond Muay Thai.'],
-  ['19–25 feb',6,'Koh Tao','Open Water-duikbrevet halen en wennen aan het eilandleven rond Sairee Beach.'],
-  ['25–28 feb',3,'Koh Phangan','Junglefeesten en rustige baaien in het noorden van het eiland.'],
-  ['28 feb – 2 mrt',2,'Khao Sok','Regenwoud en drijvende huisjes op het Cheow Lan-meer.'],
-  ['2–5 mrt',3,'Krabi · Ao Nang','Uitvalsbasis voor Railay Beach, eilandhoppen en klimmen.']],
- hop:['5 mrt','Vlucht Phuket → Siem Reap','De landgrens met Cambodja is dicht, dus we vliegen.']},
-{id:'cambodja',name:'Cambodja',c:'--kh',when:'5 – 18 mrt',n:13,intro:'Van de tempels van Angkor naar de zuidkust en eindigen in de hoofdstad.',
- stops:[
-  ['5–8 mrt',3,'Siem Reap','Angkor Wat bij zonsopgang, Ta Prohm en Angkor Thom.'],
-  ['8–11 mrt',3,'Kampot','Relaxt riviersteedje met peperplantages en Bokor-gebergte. Lange reisdag erheen.'],
-  ['11–15 mrt',4,'Koh Rong','Witte stranden en \'s nachts zwemmen tussen lichtgevend plankton.'],
-  ['15–18 mrt',3,'Phnom Penh','Het Tuol Sleng-museum en de Killing Fields.']],
- hop:['18 mrt','Vlucht Phnom Penh → Da Nang','Van Da Nang is het drie kwartier naar Hoi An.']},
-{id:'vietnam',name:'Vietnam',c:'--vn',when:'18 mrt – 6 apr',n:19,intro:'Van Hoi An in het midden langzaam naar boven, tot in de bergen van het hoge noorden.',
- stops:[
-  ['18–22 mrt',4,'Hoi An','Lantaarnstad, kleermakers en fietsen naar het strand.'],
-  ['22–24 mrt',2,'Hue','De keizerlijke citadel en de tombes langs de Parfumrivier.'],
-  ['24–26 mrt',2,'Phong Nha','Enorme grotten in het nationaal park Phong Nha-Ke Bang.'],
-  ['26–28 mrt',2,'Ninh Binh','Per roeibootje tussen de kalksteenrotsen van Tam Coc en Trang An.'],
-  ['28–30 mrt',2,'Cat Ba · Lan Ha Bay','Kajakken tussen de karsteilanden, rustiger dan Ha Long Bay.',1],
-  ['30 mrt – 3 apr',4,'Ha Giang-loop','Vier dagen door de bergen achterop bij een easy rider, slapen in homestays. Eventueel verlengen naar Cao Bang.'],
-  ['3–6 apr',3,'Hanoi','Oude wijk, egg coffee en Ta Hien-bierstraat.']],
- hop:['6 apr','Vlucht Hanoi → Yogyakarta','Met een overstap, bijvoorbeeld in Kuala Lumpur.']},
-{id:'indonesie',name:'Indonesië',c:'--id',when:'6 – 26 apr',n:20,intro:'Tempels en vulkanen op Java, dan via Bali naar Lombok en misschien door naar Komodo.',
- stops:[
-  ['6–10 apr',4,'Yogyakarta','Borobudur bij zonsopgang en Prambanan.'],
-  ['10–13 apr',3,'Bromo & Ijen','Zonsopgang boven de Bromo en het blauwe vuur in de Ijen-krater.'],
-  ['13–17 apr',4,'Lombok · Gili\'s','Met de ferry via Bali. Snorkelen en strandleven op de Gili-eilanden.'],
-  ['17–20 apr',3,'Rinjani','Meerdaagse trektocht naar de kraterrand. Het park gaat rond 1 april weer open.'],
-  ['20–26 apr',6,'Komodo · Labuan Bajo','Komodovaranen, Pink Beach en manta\'s. Met een boottocht vanaf Lombok of het vliegtuig.',1]]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const total=C.reduce((a,c)=>a+c.n,0)+7;
-document.getElementById('legs').innerHTML=C.map(c=>`<li style="flex:${c.n} 1 0;--c:var(${c.c})"><a href="#${c.id}"><i></i><b>${esc(c.name)}</b><span>${esc(c.when)}</span></a></li>`).join('')+`<li class="buf" style="flex:7 1 0"><i></i><b>Buffer</b><span>eind apr – mei</span></li>`;
-document.getElementById('main').innerHTML=C.map(c=>`<section class="band country" id="${c.id}" style="--c:var(${c.c})"><div class="wrap">
-<div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.intro)}</p></div><div class="when">${esc(c.when)} · ${c.n} nachten</div></div>
-<ol class="stops">${c.stops.map(s=>`<li class="stop${s[4]?' opt':''}"><div class="d">${esc(s[0])}<small>${s[1]} ${s[1]===1?'nacht':'nachten'}</small></div><div><h3>${esc(s[2])}${s[4]?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s[3])}</p></div></li>`).join('')}</ol>
-${c.hop?`<div class="hop">${plane}<div><b>${esc(c.hop[0])}</b> · ${esc(c.hop[1])}. <span style="color:var(--soft)">${esc(c.hop[2])}</span></div></div>`:''}
-</div></section>`).join('');
+const D=window.ZOA;
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const C={};D.countries.forEach(c=>C[c.id]=c);
+const col=id=>C[id]?C[id].color:'#888';
+
+/* legend */
+document.getElementById('legend').innerHTML=D.countries.map(c=>`<button type="button" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)}</span></button>`).join('')+'<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
+
+/* steden */
+document.getElementById('s-steden').innerHTML=D.countries.map(c=>{
+  const list=D.stops.map((s,i)=>({...s,i})).filter(s=>s.c===c.id);
+  const nights=list.reduce((a,s)=>a+s.n,0);
+  return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(c.when)} · ${nights} nachten</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(s.dates)}<small>${s.n} ${s.n===1?'nacht':'nachten'}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
+}).join('')+'<p class="soft" style="font-size:14px">Alleen de vlucht heen staat vast. Binnen elk land regelen we alles ter plekke, dus data kunnen schuiven. Daarna ongeveer een week buffer tot begin mei.</p>';
+
+/* activiteiten */
+document.getElementById('acts').innerHTML=D.activities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(a.when)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
+let photosLoaded=false;
+async function wikiImg(titles){
+  for(const t of titles){
+    try{
+      const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));
+      if(!r.ok)continue;
+      const j=await r.json();
+      const o=j.originalimage,th=j.thumbnail;
+      if(!o&&!th)continue;
+      let src=o?o.source:th.source;
+      if(th&&o&&o.width>800&&/\/\d+px-/.test(th.source))src=th.source.replace(/\/\d+px-/,'/800px-');
+      return {src,page:j.content_urls&&j.content_urls.desktop?j.content_urls.desktop.page:''};
+    }catch(e){}
+  }
+  return null;
+}
+function loadPhotos(){
+  if(photosLoaded)return;photosLoaded=true;
+  D.activities.forEach(async(a,i)=>{
+    const res=await wikiImg(a.wiki||[]);
+    if(!res)return;
+    const box=document.getElementById('ph'+i);
+    const img=new Image();img.alt=a.name;img.loading='lazy';
+    img.onload=()=>img.classList.add('ok');
+    img.src=res.src;box.appendChild(img);
+    if(res.page){const l=document.createElement('a');l.className='cr';l.href=res.page;l.target='_blank';l.rel='noopener';l.textContent='Wikipedia';box.appendChild(l);}
+  });
+}
+
+/* feesten */
+document.getElementById('parties').innerHTML=D.parties.map(p=>`<article class="party" style="--c:${col(p.c)}"><div class="meta">${esc(p.type)} · ${esc(p.where)}</div><h3 style="font-size:22px">${esc(p.name)}</h3><div class="when">${esc(p.when)}</div><p>${esc(p.text)}</p>${p.fit?`<p class="fit">${esc(p.fit)}</p>`:''}${p.safety?`<p class="warn">${esc(p.safety)}</p>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Data en info</a>`:''}</article>`).join('');
+
+/* vluchten */
+document.getElementById('flights').innerHTML=D.flights.map(f=>{
+  const ok=f.status==='Geboekt';
+  const kv=[['Vertrek',f.dep],['Aankomst',f.arr],['Maatschappij',f.airline],['Vluchtnummer',f.number],['Duur',f.duration],['Bagage',f.baggage]].filter(x=>x[1]);
+  return `<li class="fl${ok?'':' todo'}"><div class="date"><b>${esc(f.date)}</b></div><div class="bd"><div class="rt"><div><b>${esc(f.fromCode)}</b><small>${esc(f.from)}</small></div><div class="ln"></div><div><b>${esc(f.toCode)}</b><small>${esc(f.to)}</small></div><span class="st ${ok?'ok':'no'}">${esc(f.status)}</span></div>${kv.length?`<div class="kv">${kv.map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')}</div>`:''}${f.note?`<p class="note">${esc(f.note)}</p>`:''}</div></li>`;
+}).join('');
+
+/* paklijst */
+const KEY='zoa-pak-v1';
+let packed={};try{packed=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(packed))}catch(e){}};
+const cats=Object.entries(D.packing);
+document.getElementById('packs').innerHTML=cats.map(([cat,items],ci)=>`<div class="pcat"><h3>${esc(cat)} <span id="pc${ci}"></span></h3>${items.map((it,ii)=>{const id='p'+ci+'-'+ii;return `<label class="pi" for="${id}"><input type="checkbox" id="${id}" data-k="${esc(cat+'|'+it)}"><span>${esc(it)}</span></label>`}).join('')}</div>`).join('');
+const boxes=[...document.querySelectorAll('#packs input')];
+function packUpdate(){
+  let done=0;boxes.forEach(b=>{if(b.checked)done++});
+  document.getElementById('pcount').textContent=done;
+  document.getElementById('ptotal').textContent='van '+boxes.length+' ingepakt';
+  document.getElementById('pbar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  cats.forEach(([cat,items],ci)=>{const n=items.filter(it=>packed[cat+'|'+it]).length;document.getElementById('pc'+ci).textContent=n+'/'+items.length});
+}
+boxes.forEach(b=>{b.checked=!!packed[b.dataset.k];b.addEventListener('change',()=>{if(b.checked)packed[b.dataset.k]=1;else delete packed[b.dataset.k];save();packUpdate()})});
+document.getElementById('preset').addEventListener('click',()=>{packed={};save();boxes.forEach(b=>b.checked=false);packUpdate()});
+packUpdate();
+
+/* visa */
+document.getElementById('visas').innerHTML=D.visas.map(v=>`<article class="visa" style="--c:${col(v.c)}"><h2>${esc(C[v.c].name)}</h2><div class="big"><div><span>Soort</span><b>${esc(v.type)}</b></div><div><span>Max. verblijf</span><b>${esc(v.stay)}</b></div><div><span>Kosten</span><b>${esc(v.cost)}</b></div></div><p>${esc(v.how)}</p>${v.note?`<p class="note">${esc(v.note)}</p>`:''}${v.link?`<a href="${esc(v.link)}" target="_blank" rel="noopener">Meer info</a>`:''}</article>`).join('');
+
+/* weer */
+const lo=0,hi=40;
+document.getElementById('wbody').innerHTML=D.weather.map(w=>{
+  const c=w[6];
+  const l=(w[3]-lo)/(hi-lo)*100,r=(w[2]-lo)/(hi-lo)*100;
+  return `<tr><td class="pl"><i class="dot" style="--c:${col(c)}"></i>${esc(w[0])}</td><td class="soft">${esc(w[1])}</td><td class="tc"><div class="temp"><span>${w[3]}°</span><div class="tr"><i style="left:${l}%;width:${r-l}%"></i></div><span>${w[2]}°</span></div></td><td>${esc(w[4])}</td><td class="wn wnote">${esc(w[5])}</td></tr>`;
+}).join('');
+
+/* kaart */
+let map=null,markers=[];
+function initMap(){
+  if(map||!window.L)return;
+  map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5});
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:18}).addTo(map);
+  D.stops.forEach((s,i)=>{
+    if(i>0){const p=D.stops[i-1];L.polyline([[p.lat,p.lng],[s.lat,s.lng]],{color:col(s.c),weight:s.hop?2.5:4,opacity:.9,dashArray:s.hop?'6 8':null}).addTo(map);}
+  });
+  D.stops.forEach((s,i)=>{
+    const icon=L.divIcon({className:'',html:`<span class="pin${s.opt?' opt':''}" style="--c:${col(s.c)}">${i+1}</span>`,iconSize:[26,26],iconAnchor:[13,13]});
+    const m=L.marker([s.lat,s.lng],{icon,title:s.name}).addTo(map);
+    m.bindTooltip(`<b>${esc(s.name)}</b><br>${esc(s.dates)} · ${s.n} nachten`,{direction:'top',offset:[0,-12]});
+    markers.push(m);
+  });
+  fitAll();
+}
+function fitAll(){if(map)map.fitBounds(D.stops.map(s=>[s.lat,s.lng]),{padding:[30,30]})}
+document.getElementById('legend').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-c]');if(!b||!map)return;
+  map.flyToBounds(D.stops.filter(s=>s.c===b.dataset.c).map(s=>[s.lat,s.lng]),{padding:[50,50],maxZoom:8,duration:.8});
+});
+document.getElementById('s-steden').addEventListener('click',e=>{
+  const b=e.target.closest('.showmap');if(!b||!map)return;
+  const s=D.stops[+b.dataset.i];
+  document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});
+  map.flyTo([s.lat,s.lng],9,{duration:.8});markers[+b.dataset.i].openTooltip();
+});
+
+/* routing */
+const SUBS=['steden','activiteiten','feesten'],TABS=['vluchten','paklijst','visa','weer'];
+function route(){
+  let h=location.hash.slice(1);
+  if(!SUBS.includes(h)&&!TABS.includes(h))h='steden';
+  const tab=SUBS.includes(h)?'route':h;
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+tab);
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
+  if(tab==='route'){
+    document.querySelectorAll('.sub').forEach(s=>s.hidden=s.id!=='s-'+h);
+    document.querySelectorAll('.seg a').forEach(a=>a.classList.toggle('on',a.dataset.sub===h));
+    initMap();if(map)setTimeout(()=>map.invalidateSize(),0);
+    if(h==='activiteiten')loadPhotos();
+  }
+}
+window.addEventListener('hashchange',()=>{route();if(!SUBS.includes(location.hash.slice(1)))window.scrollTo(0,0)});
+route();
 }
 </script>
 </body>
