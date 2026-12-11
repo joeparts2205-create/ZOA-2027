@@ -66,17 +66,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:700 12px Figtree,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pin.opt{background:#fff;color:var(--c);border:2px dashed var(--c)}
 .leaflet-tooltip{font:14px Figtree,sans-serif}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:16px;padding-bottom:0}
+.legend{display:flex;justify-content:flex-end;padding-top:10px;padding-bottom:0}
 .legend button{border:0;background:none;padding:6px 0;display:flex;align-items:center;gap:8px;font-weight:600}
 .legend button span{font-weight:400;color:var(--soft);white-space:nowrap}
 .legend .key{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--soft)}
 .legend .key em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
 .legend .key i{display:inline-block;width:26px;border-top:3px solid var(--soft)}
 .legend .key i.f{border-top-style:dashed}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 22px}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;color:var(--soft)}
+.ctabs a:hover{color:var(--ink)}
+.ctabs a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ctabs a.on .dot{box-shadow:0 0 0 2px var(--bg)}
+#chead h2{font-size:clamp(30px,4.5vw,42px);display:flex;align-items:center;gap:12px}
+#chead h2 .dot{width:16px;height:16px}
+#chead .per{color:var(--soft);margin:4px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--tint)}
+.chips li b{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:12px}
+.chips li.opt b{background:transparent;color:var(--c);border:1.5px dashed var(--c)}
+.chips li span{color:var(--soft)}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:14px;color:var(--soft);text-align:center}
 .seg{display:inline-flex;background:var(--tint);border-radius:10px;padding:4px;gap:4px;margin:22px 0 24px;flex-wrap:wrap}
 .seg a{text-decoration:none;padding:9px 18px;border-radius:7px;font-weight:600;color:var(--soft)}
 .seg a.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.view[hidden],.sub[hidden]{display:none}
+[hidden]{display:none!important}
 .hero{padding-top:clamp(22px,3vw,36px);padding-bottom:clamp(16px,2vw,24px)}
 .hero h1{font-size:clamp(34px,5.5vw,56px)}
 .hero p{margin:6px 0 0;color:var(--soft);font-size:17px}
@@ -88,12 +103,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="band" style="padding-top:0">
     <div class="wrap">
       <div class="legend" id="legend"></div>
-      <div class="seg" role="tablist">
-        <a href="#route" data-sub="route">Route</a>
-        <a href="#steden" data-sub="steden">Steden</a>
-        <a href="#activiteiten" data-sub="activiteiten">Activiteiten</a>
-        <a href="#feesten" data-sub="feesten">Feesten</a>
-      </div>
+      <nav class="ctabs" id="ctabs" aria-label="Route en landen"></nav>
+      <div id="chead" hidden></div>
+      <div class="seg" id="cseg" hidden></div>
 
 <style>
 .country{margin-bottom:34px}
@@ -136,7 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .party .warn{font-size:14.5px;color:var(--soft)}
 .party a{font-size:14px;font-weight:600;color:var(--acc)}
 </style>
-      <div class="sub" id="s-activiteiten" hidden><div class="cards" id="acts"></div><p class="soft" style="font-size:14px;margin-top:16px">Foto's via Wikipedia.</p></div>
+      <div class="sub" id="s-activiteiten" hidden><div class="cards" id="acts"></div></div>
       <div class="sub" id="s-feesten" hidden><div class="cards" id="parties"></div></div>
     </div>
   </div>
@@ -264,7 +276,7 @@ const wk=n=>{const w=n/7;return w<1.25?'ruim een week':w<1.75?'anderhalve week':
 const col=id=>C[id]?C[id].color:'#888';
 
 /* legend */
-document.getElementById('legend').innerHTML=D.countries.map(c=>`<button type="button" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))}</span></button>`).join('')+'<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
+document.getElementById('legend').innerHTML='<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
 
 /* steden */
 document.getElementById('routelist').innerHTML=D.countries.map(c=>{
@@ -273,10 +285,27 @@ document.getElementById('routelist').innerHTML=D.countries.map(c=>{
   return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))} · ${wk(nights)}</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(fuzzyStart(s.dates))}<small>${nn(s.n)}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
 }).join('')+'<p class="soft" style="font-size:14px">Daarna nog ongeveer een week speling tot begin mei.</p>';
 
-/* activiteiten */
-document.getElementById('acts').innerHTML=D.activities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(fuzzyRange(a.when))}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
-document.getElementById('cities').innerHTML=D.cities.map((a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="cph${i}"></div><div class="bd"><h3>${esc(a.name)}</h3><div class="meta"><i class="dot"></i>${esc(C[a.c].name)} · ${esc(fuzzyStart(a.when))} · ${nn(a.n)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`).join('');
-const photosLoaded=[false,false];
+/* kaarten per land */
+const actCard=(a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(fuzzyRange(a.when))}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`;
+const cityCard=(a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="cph${i}"></div><div class="bd"><h3>${esc(a.name)}</h3><div class="meta"><i class="dot"></i>${esc(fuzzyStart(a.when))} · ${nn(a.n)}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`;
+const partyCard=p=>`<article class="party" style="--c:${col(p.c)}"><div class="meta">${esc(p.type)} · ${esc(p.where)}</div><h3 style="font-size:22px">${esc(p.name)}</h3><div class="when">${esc(p.when)}</div><p>${esc(p.text)}</p>${p.fit?`<p class="fit">${esc(p.fit)}</p>`:''}${p.safety?`<p class="warn">${esc(p.safety)}</p>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Data en info</a>`:''}</article>`;
+const SLUG={th:'thailand',kh:'cambodja',vn:'vietnam',id:'indonesie'};const BYSLUG={};Object.entries(SLUG).forEach(([k,v])=>BYSLUG[v]=k);
+const SECS=[['steden','Steden'],['activiteiten','Activiteiten'],['feesten','Feesten']];
+document.getElementById('ctabs').innerHTML='<a href="#route" data-c="">Hoofdroute</a>'+D.countries.map(c=>`<a href="#${SLUG[c.id]}" data-c="${c.id}" style="--c:${c.color}"><i class="dot"></i>${esc(c.name)}</a>`).join('');
+const withIdx=(list,cid)=>list.map((x,i)=>[x,i]).filter(([x])=>x.c===cid);
+function renderCountry(cid,sec){
+  const c=C[cid];
+  const st=D.stops.map((x,i)=>({...x,i})).filter(x=>x.c===cid);
+  const nights=st.reduce((a,x)=>a+x.n,0);
+  const head=document.getElementById('chead');
+  head.innerHTML=`<h2 style="--c:${c.color}"><i class="dot"></i>${esc(c.name)}</h2><p class="per">${esc(fuzzyRange(c.when))} · ${wk(nights)}</p><ol class="chips" style="--c:${c.color}">${st.map(x=>`<li class="${x.opt?'opt':''}"><b>${x.i+1}</b>${esc(x.name)} <span>${nn(x.n)}</span></li>`).join('')}</ol>`;
+  const counts={steden:withIdx(D.cities,cid).length,activiteiten:withIdx(D.activities,cid).length,feesten:D.parties.filter(p=>p.c===cid).length};
+  document.getElementById('cseg').innerHTML=SECS.map(([k,l])=>`<a href="#${SLUG[cid]}-${k}" class="${k===sec?'on':''}">${l} <span class="soft">${counts[k]}</span></a>`).join('');
+  const empty='<div class="empty">Hier staat nog niets voor dit land.</div>';
+  if(sec==='steden'){const L=withIdx(D.cities,cid);document.getElementById('cities').innerHTML=L.length?L.map(([x,i])=>cityCard(x,i)).join(''):empty;loadPhotos(L,'cph');}
+  if(sec==='activiteiten'){const L=withIdx(D.activities,cid);document.getElementById('acts').innerHTML=L.length?L.map(([x,i])=>actCard(x,i)).join(''):empty;loadPhotos(L,'ph');}
+  if(sec==='feesten'){const L=D.parties.filter(p=>p.c===cid);document.getElementById('parties').innerHTML=L.length?L.map(partyCard).join(''):empty;}
+}
 async function wikiImg(titles){
   for(const t of titles){
     try{
@@ -290,10 +319,9 @@ async function wikiImg(titles){
   }
   return null;
 }
-function loadPhotos(list,prefix,k){
-  if(photosLoaded[k])return;photosLoaded[k]=true;
-  list.forEach((a,i)=>{
-    const box=document.getElementById(prefix+i);
+function loadPhotos(list,prefix){
+  list.forEach(([a,i])=>{
+    const box=document.getElementById(prefix+i);if(!box)return;
     const show=(src,label,href,onfail)=>{
       const img=new Image();img.alt=a.name;img.decoding='async';
       img.onload=()=>img.classList.add('ok');
@@ -307,8 +335,6 @@ function loadPhotos(list,prefix,k){
   });
 }
 
-/* feesten */
-document.getElementById('parties').innerHTML=D.parties.map(p=>`<article class="party" style="--c:${col(p.c)}"><div class="meta">${esc(p.type)} · ${esc(p.where)}</div><h3 style="font-size:22px">${esc(p.name)}</h3><div class="when">${esc(p.when)}</div><p>${esc(p.text)}</p>${p.fit?`<p class="fit">${esc(p.fit)}</p>`:''}${p.safety?`<p class="warn">${esc(p.safety)}</p>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Data en info</a>`:''}</article>`).join('');
 
 /* vluchten */
 document.getElementById('flights').innerHTML=D.flights.map(f=>{
@@ -367,8 +393,8 @@ function initMap(){
 }
 function fitAll(){if(map)map.fitBounds(D.stops.map(s=>[s.lat,s.lng]),{padding:[30,30]})}
 document.getElementById('legend').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-c]');if(!b||!map)return;
-  map.flyToBounds(D.stops.filter(s=>s.c===b.dataset.c).map(s=>[s.lat,s.lng]),{padding:[50,50],maxZoom:8,duration:.8});
+  const b=e.target.closest('button[data-c]');if(!b)return;
+  location.hash=SLUG[b.dataset.c];
 });
 document.getElementById('s-route').addEventListener('click',e=>{
   const b=e.target.closest('.showmap');if(!b||!map)return;
@@ -378,22 +404,34 @@ document.getElementById('s-route').addEventListener('click',e=>{
 });
 
 /* routing */
-const SUBS=['route','steden','activiteiten','feesten'],TABS=['vluchten','paklijst','visa','weer'];
+const TABS=['vluchten','paklijst','visa','weer'];
+let lastC=null;
 function route(){
   let h=location.hash.slice(1);
-  if(!SUBS.includes(h)&&!TABS.includes(h))h='route';
-  const tab=SUBS.includes(h)?'route':h;
+  let cid=null,sec='steden';
+  const m=h.match(/^([a-z]+)(?:-(steden|activiteiten|feesten))?$/);
+  if(m&&BYSLUG[m[1]]){cid=BYSLUG[m[1]];sec=m[2]||'steden';}
+  const tab=TABS.includes(h)?h:'route';
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+tab);
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
-  if(tab==='route'){
-    document.querySelectorAll('.sub').forEach(s=>s.hidden=s.id!=='s-'+h);
-    document.querySelectorAll('.seg a').forEach(a=>a.classList.toggle('on',a.dataset.sub===h));
-    initMap();if(map)setTimeout(()=>map.invalidateSize(),0);
-    if(h==='activiteiten')loadPhotos(D.activities,'ph',0);
-    if(h==='steden')loadPhotos(D.cities,'cph',1);
+  if(tab!=='route')return;
+  document.querySelectorAll('#ctabs a').forEach(a=>a.classList.toggle('on',a.dataset.c===(cid||'')));
+  document.getElementById('chead').hidden=!cid;
+  document.getElementById('cseg').hidden=!cid;
+  document.getElementById('s-route').hidden=!!cid;
+  SECS.forEach(([k])=>document.getElementById('s-'+k).hidden=!cid||k!==sec);
+  if(cid)renderCountry(cid,sec);
+  initMap();
+  if(map){
+    setTimeout(()=>map.invalidateSize(),0);
+    if(cid!==lastC){
+      if(cid)map.flyToBounds(D.stops.filter(x=>x.c===cid).map(x=>[x.lat,x.lng]),{padding:[50,50],maxZoom:8,duration:.8});
+      else if(lastC)map.flyToBounds(D.stops.map(x=>[x.lat,x.lng]),{padding:[30,30],duration:.8});
+    }
   }
+  lastC=cid;
 }
-window.addEventListener('hashchange',()=>{route();if(!SUBS.includes(location.hash.slice(1)))window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);route();if(TABS.includes(h))window.scrollTo(0,0)});
 route();
 }
 </script>
