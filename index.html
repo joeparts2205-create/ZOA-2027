@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs a{flex:none;text-decoration:none;padding:16px 14px;font-weight:600;font-size:15px;color:var(--soft);border-bottom:3px solid transparent}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--acc)}
-@media(max-width:700px){.bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}.brand{padding:10px 16px 0}.tabs{margin:0;padding:0 8px}.tabs a{padding:10px 10px 12px}}
+@media(max-width:700px){.bar .wrap{flex-direction:column;align-items:stretch;gap:0;padding:0}.brand{padding:10px 16px 0}.tabs{margin:0;padding:0 6px}.tabs a{padding:10px 7px 12px;font-size:14px}}
 </style>
 <header class="bar">
   <div class="wrap">
@@ -53,6 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <nav class="tabs" aria-label="Onderdelen">
       <a href="#route" data-tab="route">Route</a>
       <a href="#vluchten" data-tab="vluchten">Vluchten</a>
+      <a href="#praktisch" data-tab="praktisch">Praktisch</a>
       <a href="#paklijst" data-tab="paklijst">Paklijst</a>
       <a href="#visa" data-tab="visa">Visa</a>
       <a href="#weer" data-tab="weer">Weer</a>
@@ -92,13 +93,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg a{text-decoration:none;padding:9px 18px;border-radius:7px;font-weight:600;color:var(--soft)}
 .seg a.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 [hidden]{display:none!important}
+.herow{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+.count{display:flex;align-items:baseline;gap:10px;background:var(--tint);border-radius:14px;padding:12px 18px}
+.count b{font-family:"Familjen Grotesk",sans-serif;font-size:clamp(36px,5vw,52px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.count span{color:var(--soft);font-size:15px;line-height:1.3}
+.count span strong{display:block;color:var(--ink);font-weight:600}
 .hero{padding-top:clamp(22px,3vw,36px);padding-bottom:clamp(16px,2vw,24px)}
 .hero h1{font-size:clamp(34px,5.5vw,56px)}
 .hero p{margin:6px 0 0;color:var(--soft);font-size:17px}
 </style>
 <main>
 <section class="view" id="v-route">
-  <div class="band hero"><div class="wrap"><h1>Zuidoost-Azië 2027</h1><p>16 februari – begin mei · Thailand, Cambodja, Vietnam en Indonesië</p></div></div>
+  <div class="band hero"><div class="wrap herow"><div><h1>Zuidoost-Azië 2027</h1><p>16 februari – begin mei · Thailand, Cambodja, Vietnam en Indonesië</p></div><div class="count" id="count" aria-live="polite"></div></div></div>
   <div id="map" role="img" aria-label="Kaart met de route door Thailand, Cambodja, Vietnam en Indonesië"></div>
   <div class="band" style="padding-top:0">
     <div class="wrap">
@@ -122,6 +128,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stop h3{font-size:21px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .stop p{margin:4px 0 0;max-width:62ch}
 .tag{font-family:Figtree,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;padding:1px 9px;border-radius:999px;border:1.5px dashed var(--c,var(--soft));color:var(--ink)}
+.leg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.leg .ic{display:grid;place-items:center;width:30px;height:30px}
+.leg .ic svg{width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.leg .bd{font-size:14.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+.leg .bd b{color:var(--ink);font-weight:600}
+.leg .bd .nw{white-space:nowrap}
+.leg .bd a{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}
+.leg .bd .tp{flex-basis:100%;font-size:14px}
+@media(max-width:600px){.leg{grid-template-columns:36px minmax(0,1fr);gap:12px}}
 .showmap{border:0;background:none;padding:0;margin-top:6px;font-size:14px;font-weight:600;color:var(--acc)}
 @media(max-width:600px){.stop{grid-template-columns:36px minmax(0,1fr);gap:4px 12px}.stop .d{grid-column:2;font-size:17px}.stop .d small{display:inline;margin-left:8px}.stop>div:last-child{grid-column:2}}
 </style>
@@ -244,6 +259,41 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wnote{color:var(--soft);font-size:14px}
 @media(max-width:700px){.wtable thead{display:none}.wtable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.wtable td{border:0;padding:0}.wtable td.tc{grid-column:1/-1}.wtable td.wn{grid-column:1/-1}}
 </style>
+<style>
+.conv{background:var(--tint);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:34px}
+.conv h2{font-size:28px;margin-bottom:14px}
+.cin{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.cin input,.cin select{font:600 22px Figtree,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:52px}
+.cin input{width:min(100%,220px);font-variant-numeric:tabular-nums}
+.cout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.cout div{background:var(--bg);border-radius:12px;padding:12px 16px;border-left:4px solid var(--c,var(--line))}
+.cout b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cout span{font-size:14px;color:var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.presets button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.rate{font-size:13.5px;color:var(--soft);margin:14px 0 0}
+.infos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.info{border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:18px 20px}
+.info h3{font-size:24px;margin-bottom:10px}
+.info dl{margin:0;display:grid;gap:10px}
+.info dt{font-size:13px;color:var(--soft);font-weight:600}
+.info dd{margin:2px 0 0;font-size:15px}
+.info ul{margin:2px 0 0;padding-left:18px;font-size:15px}
+</style>
+<section class="view band" id="v-praktisch" hidden>
+  <div class="wrap">
+    <div class="pagehead"><h1>Praktisch</h1><p>Geld omrekenen en wat je per land moet weten.</p></div>
+    <div class="conv">
+      <h2>Valuta omrekenen</h2>
+      <div class="cin"><label for="camt" class="soft" style="position:absolute;left:-9999px">Bedrag</label><input id="camt" type="text" inputmode="decimal" value="10" autocomplete="off"><label for="ccur" style="position:absolute;left:-9999px">Valuta</label><select id="ccur"></select></div>
+      <div class="cout" id="cout"></div>
+      <div class="presets" id="presets"></div>
+      <p class="rate" id="crate">Koersen laden…</p>
+    </div>
+    <div class="infos" id="infos"></div>
+  </div>
+</section>
+
 <section class="view band" id="v-weer" hidden>
   <div class="wrap">
     <div class="pagehead"><h1>Weer</h1><p>Wat je per plek ongeveer kunt verwachten in de maand dat we er zijn. Klimaatgemiddelden, geen voorspelling.</p></div>
@@ -278,12 +328,28 @@ const col=id=>C[id]?C[id].color:'#888';
 /* legend */
 document.getElementById('legend').innerHTML='<div class="key"><em><i></i>over land</em><em><i class="f"></i>vlucht</em></div>';
 
+/* vervoer */
+const ICO={
+ boat:'<svg viewBox="0 0 24 24"><path d="M3 17c2 1.5 4 1.5 6 0 2 1.5 4 1.5 6 0 2 1.5 4 1.5 6 0"/><path d="M5 14l-1-4h16l-1 4"/><path d="M12 10V4l5 6"/></svg>',
+ bus:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17v3M16 17v3"/></svg>',
+ train:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/></svg>',
+ plane:'<svg viewBox="0 0 24 24"><path d="M2 16l20-6-20-6 3 6zM5 10h9"/></svg>',
+ bike:'<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-7h5l3 7M10 9l-2-3h-2"/></svg>'
+};
+function legIcon(l){const h=l.how.toLowerCase();return l.flight||h.startsWith('vlucht')?ICO.plane:h.includes('easy rider')?ICO.bike:h.includes('trein')?ICO.train:h.startsWith('boot')||h.includes('speedboot')||h.includes('ferry')||(h.includes('boot')&&!h.includes('bus'))?ICO.boat:ICO.bus}
+function legRow(i){
+  const nx=D.stops[i+1];if(!nx)return '';
+  const l=(D.legs||[]).find(x=>x.to===nx.name);if(!l)return '';
+  const link=l.flight?'<a href="#vluchten">Vluchten</a>':(l.go?`<a href="https://12go.asia/en/travel/${esc(l.go)}" target="_blank" rel="noopener">12Go</a>`:'');
+  return `<li class="leg"><span class="ic" aria-hidden="true">${legIcon(l)}</span><div class="bd"><span>Naar <b>${esc(nx.name)}</b>: ${esc(l.how)}</span><span class="nw">${esc(l.time)}</span><span class="nw">${esc(l.cost)}</span>${link}${l.tip?`<span class="tp">${esc(l.tip)}</span>`:''}</div></li>`;
+}
+
 /* steden */
 document.getElementById('routelist').innerHTML=D.countries.map(c=>{
   const list=D.stops.map((s,i)=>({...s,i})).filter(s=>s.c===c.id);
   const nights=list.reduce((a,s)=>a+s.n,0);
-  return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))} · ${wk(nights)}</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(fuzzyStart(s.dates))}<small>${nn(s.n)}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`).join('')}</ol></div>`;
-}).join('')+'<p class="soft" style="font-size:14px">Daarna nog ongeveer een week speling tot begin mei.</p>';
+  return `<div class="country" style="--c:${c.color}"><h2><i class="dot"></i>${esc(c.name)} <span>${esc(fuzzyRange(c.when))} · ${wk(nights)}</span></h2><ol class="stops">${list.map(s=>`<li class="stop${s.opt?' opt':''}"><span class="no">${s.i+1}</span><div class="d">${esc(fuzzyStart(s.dates))}<small>${nn(s.n)}</small></div><div><h3>${esc(s.name)}${s.opt?'<span class="tag">optioneel</span>':''}</h3><p>${esc(s.desc)}</p><button type="button" class="showmap" data-i="${s.i}">Toon op kaart</button></div></li>`+legRow(s.i)).join('')}</ol></div>`;
+}).join('')+'<p class="soft" style="font-size:14px">Daarna nog ongeveer een week speling tot begin mei. Reistijden en prijzen per persoon zijn richtprijzen; check 12Go voor actuele prijzen.</p>';
 
 /* kaarten per land */
 const actCard=(a,i)=>`<article class="act" style="--c:${col(a.c)}"><div class="ph" id="ph${i}"></div><div class="bd"><h3>${esc(a.name)}${a.opt?'<span class="tag">optioneel</span>':''}</h3><div class="meta"><i class="dot"></i>${esc(a.where)} · ${esc(fuzzyRange(a.when))}</div><p>${esc(a.text)}</p>${a.tip?`<p class="tip">${esc(a.tip)}</p>`:''}</div></article>`;
@@ -372,6 +438,58 @@ document.getElementById('wbody').innerHTML=D.weather.map(w=>{
   return `<tr><td class="pl"><i class="dot" style="--c:${col(c)}"></i>${esc(w[0])}</td><td class="soft">${esc(w[1])}</td><td class="tc"><div class="temp"><span>${w[3]}°</span><div class="tr"><i style="left:${l}%;width:${r-l}%"></i></div><span>${w[2]}°</span></div></td><td>${esc(w[4])}</td><td class="wn wnote">${esc(w[5])}</td></tr>`;
 }).join('');
 
+/* praktisch: info per land */
+document.getElementById('infos').innerHTML=(D.infos||[]).map(x=>`<article class="info" style="--c:${col(x.c)}"><h3>${esc(C[x.c].name)}</h3><dl><div><dt>Geld</dt><dd><b>${esc(x.currency)}</b>. ${esc(x.money)}</dd></div><div><dt>Simkaart</dt><dd>${esc(x.sim)}</dd></div><div><dt>Apps</dt><dd>${esc(x.apps)}</dd></div><div><dt>Noodnummers</dt><dd><ul>${x.emergency.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></dd></div><div><dt>Zinnetjes</dt><dd><ul>${x.phrases.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></dd></div><div><dt>Goed om te weten</dt><dd>${esc(x.tips)}</dd></div></dl></article>`).join('');
+
+/* valuta */
+const CUR=[['EUR','Euro','#888',2],['THB','Thaise baht','var(--th)',0],['KHR','Riel','var(--kh)',0],['USD','Dollar (Cambodja)','var(--kh)',2],['VND','Dong','var(--vn)',0],['IDR','Roepia','var(--id)',0]];
+const FALLBACK={EUR:1,THB:38.5,KHR:4350,USD:1.09,VND:28500,IDR:18200};
+let RATES=null,RSRC='',RDATE='';
+const fmt=(v,d)=>new Intl.NumberFormat('nl-NL',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const sel=document.getElementById('ccur'),amt=document.getElementById('camt');
+sel.innerHTML=CUR.map(c=>`<option value="${c[0]}">${c[0]} · ${c[1]}</option>`).join('');
+const PRE=[[10,'EUR'],[50,'EUR'],[100,'THB'],[1000,'THB'],[100000,'VND'],[500000,'VND'],[10000,'KHR'],[100000,'IDR'],[1000000,'IDR']];
+document.getElementById('presets').innerHTML=PRE.map(([a,c])=>`<button type="button" data-a="${a}" data-c="${c}">${fmt(a,0)} ${c}</button>`).join('');
+function parseAmt(t){t=String(t).trim().replace(/\s/g,'');if(/,\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/[.,]/g,'');const v=parseFloat(t);return isFinite(v)?v:0}
+function conv(){
+  const r=RATES||FALLBACK,from=sel.value,v=parseAmt(amt.value),eur=v/r[from];
+  document.getElementById('cout').innerHTML=CUR.filter(c=>c[0]!==from).map(([k,n,c,d])=>{const x=eur*r[k];return `<div style="--c:${c}"><b>${fmt(x,x>=1000?0:d)}</b><span>${k} · ${n}</span></div>`}).join('');
+  document.getElementById('crate').textContent=RATES?`Koers van ${RDATE}, bron: ${RSRC}. 1 euro = ${fmt(r.THB,2)} baht = ${fmt(r.VND,0)} dong = ${fmt(r.KHR,0)} riel = ${fmt(r.IDR,0)} roepia.`:'Actuele koersen konden niet geladen worden; dit zijn benaderingen.';
+}
+amt.addEventListener('input',conv);sel.addEventListener('change',conv);
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;amt.value=fmt(+b.dataset.a,0);sel.value=b.dataset.c;conv()});
+async function loadRates(){
+  try{const c=JSON.parse(localStorage.getItem('zoa-rates')||'null');if(c&&Date.now()-c.t<6*3600e3){RATES=c.r;RSRC=c.s;RDATE=c.d;conv();return}}catch(e){}
+  const pick=o=>{const r={EUR:1};for(const k of ['THB','KHR','USD','VND','IDR']){const v=o[k]??o[k.toLowerCase()];if(!(v>0))return null;r[k]=+v}return r};
+  try{
+    const j=await (await fetch('https://open.er-api.com/v6/latest/EUR')).json();
+    const r=j&&j.rates&&pick(j.rates);if(r){RATES=r;RSRC='ExchangeRate-API';RDATE=new Date(j.time_last_update_unix*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});}
+  }catch(e){}
+  if(!RATES){try{
+    const j=await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json')).json();
+    const r=j&&j.eur&&pick(j.eur);if(r){RATES=r;RSRC='fawazahmed0 currency-api';RDATE=new Date(j.date+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});}
+  }catch(e){}}
+  if(RATES){try{localStorage.setItem('zoa-rates',JSON.stringify({t:Date.now(),r:RATES,s:RSRC,d:RDATE}))}catch(e){}}
+  conv();
+}
+conv();loadRates();
+
+/* aftelklok */
+function tick(){
+  const T=D.trip||{},el=document.getElementById('count');if(!T.depart){el.hidden=true;return}
+  const now=new Date(),dep=new Date(T.depart);
+  const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(now<dep){
+    const ms=dep-now,days=Math.ceil((day(T.depart.slice(0,10))-today)/864e5);
+    el.innerHTML=days>=1?`<b>${days}</b><span><strong>${days===1?'dag':'dagen'}</strong>tot vertrek</span>`:`<b>${Math.max(1,Math.ceil(ms/36e5))}</b><span><strong>uur</strong>tot vertrek</span>`;
+  }else if(today<=day(T.end)){
+    const n=Math.max(1,Math.round((today-day(T.start))/864e5)+1);
+    el.innerHTML=`<b>${n}</b><span><strong>dag</strong>van de reis</span>`;
+  }else el.innerHTML='<b>✓</b><span><strong>Weer thuis</strong>wat een reis</span>';
+}
+tick();setInterval(tick,60000);
+
 /* kaart */
 let map=null,markers=[];
 function initMap(){
@@ -404,7 +522,7 @@ document.getElementById('s-route').addEventListener('click',e=>{
 });
 
 /* routing */
-const TABS=['vluchten','paklijst','visa','weer'];
+const TABS=['vluchten','praktisch','paklijst','visa','weer'];
 let lastC=null;
 function route(){
   let h=location.hash.slice(1);

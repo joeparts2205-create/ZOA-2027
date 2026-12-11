@@ -80,6 +80,43 @@ parties: [
   {c:'id', name:'Feestrotatie op Gili T', where:'Gili Trawangan', when:'Elke avond, steeds een andere bar', type:'Strandbars', text:'Klein eiland waar elke avond één zaak het late feest heeft, dus iedereen komt op dezelfde plek uit.', fit:'Vier nachten Lombok en Gili\'s.', safety:'De drugswetten in Indonesië zijn extreem streng: neem niets aan.', link:''}
 ],
 
+// Vervoer naar de volgende stop. Richtprijzen per persoon (ca.), check 12Go voor de actuele prijs.
+// to = naam van de stop waar je heen gaat; flight: true = staat bij Vluchten.
+legs: [
+  {to:'Koh Tao',              how:'Nachttrein of nachtbus naar Chumphon, dan de boot', time:'10–12 uur', cost:'€30–45', go:'bangkok/koh-tao', tip:'Alternatief: vlieg van Don Mueang naar Chumphon en neem de boot.'},
+  {to:'Koh Phangan',          how:'Boot (Lomprayah of Seatran)', time:'1–1,5 uur', cost:'€15–20', go:'koh-tao/koh-phangan'},
+  {to:'Khao Sok',             how:'Boot naar Donsak/Surat Thani en minibus', time:'5–6 uur', cost:'€20–30', go:'koh-phangan/khao-sok', tip:'Vaak als combiticket te koop.'},
+  {to:'Krabi · Ao Nang',      how:'Minibus', time:'2,5–3 uur', cost:'€10–15', go:'khao-sok/ao-nang'},
+  {to:'Siem Reap',            how:'Minibus naar het vliegveld van Phuket, dan vliegen', time:'2,5 uur + vlucht', cost:'zie Vluchten', flight:true, go:'ao-nang/phuket-airport'},
+  {to:'Kampot',               how:'Bus via Phnom Penh, of de nachtbus', time:'9–11 uur', cost:'€15–20', go:'siem-reap/kampot'},
+  {to:'Koh Rong',             how:'Minibus naar Sihanoukville, dan de speedboot', time:'3 uur', cost:'€15–25', go:'kampot/koh-rong'},
+  {to:'Phnom Penh',           how:'Speedboot naar Sihanoukville, dan de bus over de snelweg', time:'5–6 uur', cost:'€20–25', go:'koh-rong/phnom-penh'},
+  {to:'Hoi An',               how:'Vlucht naar Da Nang, dan Grab of taxi', time:'vlucht + 45 min', cost:'zie Vluchten', flight:true},
+  {to:'Hue',                  how:'Easy rider over de Hai Van-pas, of de bus', time:'hele dag / 4 uur', cost:'€45–65 / €8–10', go:'hoi-an/hue', tip:'De Hai Van-pas achterop is een dagtrip op zich.'},
+  {to:'Phong Nha',            how:'Bus', time:'4 uur', cost:'€8–12', go:'hue/phong-nha'},
+  {to:'Ninh Binh',            how:'Nachtbus met ligstoelen', time:'8–9 uur', cost:'€15–20', go:'phong-nha/ninh-binh'},
+  {to:'Cat Ba · Lan Ha Bay',  how:'Combiticket bus en boot', time:'3–4 uur', cost:'€15–20', go:'ninh-binh/cat-ba'},
+  {to:'Ha Giang-loop',        how:'Boot en bus naar Hanoi, dan de nachtbus naar Ha Giang', time:'10–12 uur', cost:'€25–35', go:'hanoi/ha-giang', tip:'Sla je Cat Ba over, dan gaat de nachtbus vanuit Hanoi.'},
+  {to:'Hanoi',                how:'Bus of limousinebus', time:'6–7 uur', cost:'€12–18', go:'ha-giang/hanoi', tip:'Vaak inbegrepen bij de loop-tour.'},
+  {to:'Yogyakarta',           how:'Vlucht (of via Jakarta met de trein)', time:'vlucht', cost:'zie Vluchten', flight:true},
+  {to:'Bromo & Ijen',         how:'Meestal een 3-daagse tour vanaf Yogyakarta: vervoer, hotels en entree', time:'3 dagen', cost:'€120–180', go:'yogyakarta/probolinggo', tip:'De tour eindigt bij de ferry naar Bali. Zelf regelen kan ook met trein en jeep.'},
+  {to:'Lombok · Gili\'s',     how:'Ferry naar Bali, bus naar Padangbai, snelle boot naar de Gili\'s', time:'hele dag', cost:'€35–50', go:'padangbai/gili-trawangan'},
+  {to:'Rinjani',              how:'Boot naar Bangsal en transfer naar Senaru of Sembalun', time:'2–3 uur', cost:'vaak bij de trek inbegrepen', go:'gili-trawangan/senaru'},
+  {to:'Zuid-Lombok · Kuta',   how:'Auto met chauffeur of shuttle', time:'3 uur', cost:'€15–30', go:'senaru/kuta-lombok'},
+  {to:'Komodo · Labuan Bajo', how:'Vlucht vanaf Lombok, of een boottocht van 4 dagen', time:'1 uur / 4 dagen', cost:'€60–90 / €150–250', go:'lombok/labuan-bajo', tip:'De boottocht stopt onderweg bij eilanden en snorkelplekken.'}
+],
+
+// Praktische info per land.
+infos: [
+  {c:'th', currency:'Thaise baht (THB)', money:'Thaise pinautomaten rekenen meestal ~220 THB per opname, dus liever minder vaak grotere bedragen. Een kaart zonder buitenlandse kosten (zoals Wise of Revolut) scheelt. Op markten en bij streetfood betaal je cash.', sim:'Tourist-SIM van AIS, TrueMove of dtac op het vliegveld, of vooraf een eSIM (bijvoorbeeld Airalo).', apps:'Grab en Bolt (taxi, eten), 12Go (bus, trein, boot), Google Maps, Google Translate met Thai offline.', emergency:['Toeristenpolitie: 1155','Ambulance: 1669','Politie: 191'], phrases:['Hallo – sawasdee khrap','Dank je – khop khun khrap','Hoeveel? – tao rai?','Niet pittig – mai phet'], tips:'Knieën en schouders bedekt in tempels. Kritiek op de koninklijke familie is strafbaar. Afdingen op markten is normaal, in winkels niet.'},
+  {c:'kh', currency:'Riel (KHR) én Amerikaanse dollar', money:'Prijzen staan vaak in dollars, wisselgeld krijg je in riel (ongeveer 4.000 riel per dollar). Pinautomaten geven dollars en rekenen vaak een paar dollar per opname. Neem schone, onbeschadigde biljetten mee.', sim:'SIM van Smart of Cellcard op het vliegveld, of een eSIM.', apps:'Grab en PassApp (tuktuks), 12Go (bussen en boten), Google Maps.', emergency:['Politie: 117','Brandweer: 118','Ambulance: 119'], phrases:['Hallo – suosdey','Dank je – akun','Hoeveel? – t\'lay ponmaan?'], tips:'Koop de Angkor-pas alleen bij het officiële ticketkantoor. Bedekte knieën en schouders voor de tempels. Plan bij de Killing Fields en Tuol Sleng een rustige dag.'},
+  {c:'vn', currency:'Vietnamese dong (VND)', money:'Veel nullen: 100.000 VND is ongeveer €3,50. Sommige banken rekenen geen pinkosten, andere wel; check het scherm. Cash voor streetfood en markten, kaart in cafés en hotels.', sim:'Tourist-SIM van Viettel of Vinaphone op het vliegveld, of een eSIM. Viettel heeft het beste bereik in de bergen.', apps:'Grab (taxi, scooter, eten), Xanh SM (elektrische taxi\'s), 12Go of Vexere (bussen), Google Maps.', emergency:['Politie: 113','Brandweer: 114','Ambulance: 115'], phrases:['Hallo – xin chào','Dank je – cảm ơn','Hoeveel? – bao nhiêu?','Niet pittig – không cay'], tips:'Zelf scooter rijden zonder geldig rijbewijs is vaak niet verzekerd; daarom easy riders op de Ha Giang-loop. Vraag altijd vooraf de prijs.'},
+  {c:'id', currency:'Indonesische roepia (IDR)', money:'100.000 IDR is ongeveer €5,50. Pin bij automaten van grote banken (Mandiri, BNI, BCA), liefst in of bij een bank. Op de Gili\'s en rond Komodo zijn weinig automaten: neem genoeg cash mee.', sim:'Telkomsel heeft het beste bereik op de eilanden; tourist-SIM op het vliegveld of een eSIM.', apps:'Gojek en Grab (taxi, scooter, eten), Traveloka (binnenlandse vluchten, hotels), 12Go (boten en bussen).', emergency:['Algemeen: 112','Politie: 110','Ambulance: 118 / 119'], phrases:['Goedemorgen – selamat pagi','Dank je – terima kasih','Hoeveel? – berapa?','Niet pittig – tidak pedas'], tips:'De drugswetten zijn extreem streng. Gebruik je rechterhand bij geven en eten. Bij moskeeën bedekte kleding.'}
+],
+
+// Vertrek en terugkomst, voor de aftelklok.
+trip: {depart:'2027-02-15T20:35:00+01:00', start:'2027-02-16', end:'2027-05-03'},
+
 // status: 'Geboekt' of 'Nog boeken'. Nieuwe vlucht? Kopieer een regel en vul in.
 flights: [
   {status:'Geboekt',    date:'15 feb', from:'Amsterdam', fromCode:'AMS', to:'Bangkok',    toCode:'BKK', dep:'20:35', arr:'18:25 (+1)', airline:'Air India', number:'AI156', duration:'15u 50m', baggage:'23 kg ruim + handbagage', note:''},
